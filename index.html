@@ -12,28 +12,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
-/* ── TOKENS ──────────────────────────────────────────────── */
+/* ── TOKENS ── */
 :root,[data-theme="dark"]{
-  --bg:#0A0A0A;--bg1:#101010;--bg2:#181818;--bg3:#222222;
-  --b:#282828;--ba:#444444;--t1:#F0F0F0;--t2:#707070;--t3:#3C3C3C;
+  --bg:#0A0A0A;--bg1:#101010;--bg2:#181818;--bg3:#222;
+  --b:#282828;--ba:#444;--t1:#F0F0F0;--t2:#888;--t3:#3C3C3C;
   --acc:#F97316;--accD:#C45C0A;--accDim:rgba(249,115,22,.1);--accStr:rgba(249,115,22,.25);
   --navBg:rgba(10,10,10,.97);
 }
 [data-theme="light"]{
-  --bg:#F2F2EF;--bg1:#E8E8E5;--bg2:#DEDED9;--bg3:#D0D0CB;
-  --b:#C4C4BF;--ba:#9A9A94;--t1:#0A0A0A;--t2:#606060;--t3:#B0B0AB;
+  --bg:#F5F5F2;--bg1:#EEEEED;--bg2:#E5E5E2;--bg3:#D8D8D5;
+  --b:#D0D0CC;--ba:#A0A09C;--t1:#0D0D0D;--t2:#606060;--t3:#B8B8B4;
   --acc:#E05500;--accD:#B84400;--accDim:rgba(224,85,0,.1);--accStr:rgba(224,85,0,.22);
-  --navBg:rgba(242,242,239,.97);
+  --navBg:rgba(245,245,242,.97);
 }
 :root{
   --fD:'Space Grotesk',sans-serif;--fB:'Inter',sans-serif;--fM:'JetBrains Mono',monospace;
-  --ease:cubic-bezier(.2,.8,.2,1);--snap:cubic-bezier(.4,0,.2,1);--nav:64px;
+  --ease:cubic-bezier(.2,.8,.2,1);--snap:cubic-bezier(.4,0,.2,1);--nav:60px;
 }
 html.sw,html.sw *,html.sw *::before,html.sw *::after{
   transition:background-color .35s ease,border-color .35s ease,color .35s ease !important;
 }
 
-/* ── BASE ────────────────────────────────────────────────── */
+/* ── BASE ── */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{height:100%}
 body{font-family:var(--fB);background:var(--bg);color:var(--t1);overflow:hidden;height:100svh;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -41,31 +41,146 @@ a{text-decoration:none;color:inherit}
 ::selection{background:var(--accDim);color:var(--acc)}
 ::-webkit-scrollbar{width:3px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--acc);border-radius:0}
+::-webkit-scrollbar-thumb{background:var(--acc)}
 img{display:block;max-width:100%}
 
-/* ── LOADER ──────────────────────────────────────────────── */
-#ld{
-  position:fixed;inset:0;z-index:9999;background:var(--bg);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
-  transition:opacity .6s ease,visibility .6s ease;
-}
+/* ── LOADER (terminal) ── */
+#ld{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s ease}
 #ld.out{opacity:0;visibility:hidden;pointer-events:none}
-#ldName{font-family:var(--fM);font-size:clamp(.9rem,2vw,1.35rem);font-weight:500;letter-spacing:.14em;color:var(--t2);text-transform:uppercase}
-#ldName span{display:inline-block;opacity:0;transform:translateY(10px);transition:opacity .38s ease,transform .38s ease}
-#ldName span.vis{opacity:1;transform:none}
-#ldBar{width:200px;height:1px;background:var(--b)}
-#ldBar::after{content:"";display:block;height:100%;background:var(--acc);animation:ldFill 1.4s var(--ease) forwards}
-@keyframes ldFill{from{width:0}to{width:100%}}
+.termBoot{font-family:var(--fM);font-size:clamp(.68rem,1.2vw,.82rem);color:var(--t2);width:min(400px,88vw)}
+.termBoot .tbHeader{color:var(--acc);letter-spacing:.18em;font-size:.72rem;margin-bottom:1.2rem;opacity:.7}
+.termLine{display:flex;justify-content:space-between;align-items:center;padding:.22rem 0;opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}
+.termLine.vis{opacity:1;transform:none}
+.termTag{color:var(--t3);letter-spacing:.06em}
+.termOk{color:#22c55e;letter-spacing:.08em;font-size:.66rem}
+.termBar{margin-top:1.5rem;height:1px;background:var(--b);position:relative;overflow:hidden}
+.termBar::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent,var(--acc));animation:tbFill 1.8s var(--ease) forwards;transform-origin:left;width:0}
+@keyframes tbFill{to{width:100%}}
+.termSkip{position:absolute;bottom:2rem;right:2rem;font-family:var(--fM);font-size:.62rem;color:var(--t3);background:none;border:1px solid var(--b);padding:.3rem .7rem;cursor:pointer;letter-spacing:.08em;transition:color .12s,border-color .12s}
+.termSkip:hover{color:var(--acc);border-color:var(--acc)}
 
-/* ── CURSOR ──────────────────────────────────────────────── */
-#cur{position:fixed;z-index:9997;width:6px;height:6px;border-radius:0;background:var(--acc);pointer-events:none;transform:translate(-50%,-50%);transition:width .15s,height .15s}
-#curR{position:fixed;z-index:9996;width:28px;height:28px;border-radius:0;border:1px solid var(--acc);pointer-events:none;transform:translate(-50%,-50%);transition:width .12s,height .12s,opacity .2s;opacity:.4}
-#cur.h{width:10px;height:10px}
-#curR.h{width:46px;height:46px;opacity:.18}
+/* ── STATUS STRIP ── */
+.sysStrip{position:absolute;bottom:2.5rem;left:0;right:0;z-index:3;overflow:hidden;height:20px;pointer-events:none}
+.sysScroll{display:flex;gap:0;white-space:nowrap;animation:sysRun 32s linear infinite}
+@keyframes sysRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sysItem{font-family:var(--fM);font-size:.58rem;letter-spacing:.1em;color:var(--t3);padding:0 2.2rem;display:inline-flex;align-items:center;gap:.6rem}
+.sysDot{width:5px;height:5px;border-radius:50%;background:var(--acc);opacity:.6;flex-shrink:0}
+.sysOk{color:#22c55e;opacity:.7}
+
+/* ── COMMAND PALETTE ── */
+.cmdOverlay{position:fixed;inset:0;z-index:8000;background:rgba(0,0,0,.72);opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s;display:flex;align-items:flex-start;justify-content:center;padding-top:clamp(5rem,14vh,12rem)}
+.cmdOverlay.open{opacity:1;visibility:visible}
+.cmdBox{background:var(--bg1);border:1px solid var(--ba);width:min(580px,92vw);max-height:60vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.cmdSearch{display:flex;align-items:center;gap:.8rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--b)}
+.cmdSearch i{color:var(--t3);font-size:.85rem;flex-shrink:0}
+.cmdSearch input{flex:1;background:none;border:none;outline:none;font-family:var(--fM);font-size:.88rem;color:var(--t1);caret-color:var(--acc)}
+.cmdSearch input::placeholder{color:var(--t3)}
+.cmdKbd{font-family:var(--fM);font-size:.56rem;color:var(--t3);border:1px solid var(--b);padding:2px 6px;letter-spacing:.04em}
+.cmdList{overflow-y:auto;padding:.5rem 0}
+.cmdSection{font-family:var(--fM);font-size:.52rem;letter-spacing:.14em;color:var(--t3);text-transform:uppercase;padding:.55rem 1.1rem .3rem;opacity:.6}
+.cmdItem{display:flex;align-items:center;gap:.85rem;padding:.62rem 1.1rem;cursor:pointer;transition:background .1s}
+.cmdItem:hover,.cmdItem.sel{background:var(--bg2)}
+.cmdItem i{color:var(--acc);font-size:.8rem;width:16px;text-align:center;flex-shrink:0}
+.cmdItem span{font-family:var(--fM);font-size:.78rem;color:var(--t2)}
+.cmdItem:hover span,.cmdItem.sel span{color:var(--t1)}
+.cmdItemHint{margin-left:auto;font-family:var(--fM);font-size:.58rem;color:var(--t3)}
+
+/* ── KEYBOARD SHORTCUTS OVERLAY ── */
+.kbdOverlay{position:fixed;inset:0;z-index:7900;background:rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s;display:flex;align-items:center;justify-content:center}
+.kbdOverlay.open{opacity:1;visibility:visible}
+.kbdBox{background:var(--bg1);border:1px solid var(--b);width:min(520px,90vw);padding:1.8rem}
+.kbdTitle{font-family:var(--fD);font-size:1.1rem;font-weight:700;color:var(--t1);margin-bottom:1.4rem;letter-spacing:-.03em}
+.kbdGrid{display:flex;flex-direction:column;gap:.6rem}
+.kbdRow{display:flex;align-items:center;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--b)}
+.kbdRow:last-child{border-bottom:none}
+.kbdDesc{font-family:var(--fM);font-size:.72rem;color:var(--t2)}
+.kbdKeys{display:flex;align-items:center;gap:.3rem}
+.kbdKey{font-family:var(--fM);font-size:.62rem;color:var(--t1);background:var(--bg2);border:1px solid var(--ba);padding:2px 7px;letter-spacing:.04em}
+
+/* ── PCB SKILL MAP ── */
+:root,[data-theme="dark"]{--pcbBg:#080f08;--pcbBorder:#1a361a;--pcbChipBg:#0b160b;--pcbChipBorder:#234823;--pcbText:#4a9a4a;--pcbTextDim:#2d5a2d;--pcbPin:#2a5a2a}
+[data-theme="light"]{--pcbBg:#edf5eb;--pcbBorder:#7aaa7a;--pcbChipBg:#e0eede;--pcbChipBorder:#6a9a6a;--pcbText:#2a6a2a;--pcbTextDim:#4a8a4a;--pcbPin:#4a8a4a}
+.pcbBoard{background:var(--pcbBg);border:1px solid var(--pcbBorder);padding:1rem;background-image:radial-gradient(circle at 1px 1px,rgba(40,100,40,.2) 1px,transparent 0);background-size:18px 18px}
+.pcbChipGrid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-bottom:.55rem}
+.icChip{border:1px solid var(--pcbChipBorder);background:var(--pcbChipBg);padding:.55rem .65rem}
+.icLabel{font-family:var(--fM);font-size:.56rem;letter-spacing:.16em;color:var(--pcbText);text-transform:uppercase;border-bottom:1px solid var(--pcbBorder);padding-bottom:.28rem;margin-bottom:.38rem;display:flex;align-items:center;gap:.4rem}
+.icRef{color:var(--pcbTextDim);opacity:.7}
+.icPin{display:flex;align-items:center;gap:.3rem;font-family:var(--fM);font-size:.6rem;color:var(--t2);padding:.08rem 0}
+.icPinMark{width:5px;height:1px;background:var(--pcbPin);flex-shrink:0}
+.pcbFocus{border:1px solid var(--pcbChipBorder);background:var(--pcbChipBg);padding:.5rem .65rem}
+.pcbFocusLabel{font-family:var(--fM);font-size:.54rem;letter-spacing:.14em;color:var(--pcbText);text-transform:uppercase;margin-bottom:.3rem;opacity:.7}
+.pcbFocusPins{display:flex;flex-wrap:wrap;gap:.3rem}
+.pcbFocusPin{font-family:var(--fM);font-size:.6rem;color:var(--t2);display:flex;align-items:center;gap:.3rem}
+.pcbFocusPin::before{content:"";display:inline-block;width:5px;height:1px;background:var(--pcbPin)}
+
+/* ── GITHUB HEATMAP ── */
+.ghWrap{margin-top:1.8rem}
+.ghLabel{font-family:var(--fM);font-size:.58rem;letter-spacing:.12em;color:var(--t3);text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;justify-content:space-between}
+.ghMap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.ghMap::-webkit-scrollbar{display:none}
+.ghWeek{display:flex;flex-direction:column;gap:2px}
+.ghDay{width:9px;height:9px;border-radius:1px;background:var(--b)}
+.ghDay[data-level="1"]{background:rgba(249,115,22,.2)}
+.ghDay[data-level="2"]{background:rgba(249,115,22,.45)}
+.ghDay[data-level="3"]{background:rgba(249,115,22,.7)}
+.ghDay[data-level="4"]{background:rgba(249,115,22,.95)}
+[data-theme="light"] .ghDay{background:var(--bg3)}
+[data-theme="light"] .ghDay[data-level="1"]{background:rgba(224,85,0,.2)}
+[data-theme="light"] .ghDay[data-level="2"]{background:rgba(224,85,0,.45)}
+[data-theme="light"] .ghDay[data-level="3"]{background:rgba(224,85,0,.7)}
+[data-theme="light"] .ghDay[data-level="4"]{background:rgba(224,85,0,.95)}
+
+/* ── ARCH DIAGRAM ── */
+.archToggle{font-family:var(--fM);font-size:.57rem;letter-spacing:.06em;color:var(--t3);background:none;border:1px solid var(--b);padding:.22rem .6rem;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;margin-top:.65rem;transition:color .12s,border-color .12s}
+.archToggle:hover{color:var(--acc);border-color:var(--acc)}
+.archDiag{display:none;margin-top:.7rem;padding:.7rem;background:var(--bg);border:1px solid var(--b);font-family:var(--fM);font-size:.62rem;color:var(--t2)}
+.archDiag.open{display:block}
+.archRow{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.18rem 0}
+.archNode{border:1px solid var(--b);padding:.18rem .5rem;color:var(--t1);white-space:nowrap}
+.archArrow{color:var(--t3);flex-shrink:0}
+
+/* ── OSCILLOSCOPE DIVIDER ── */
+.oscWrap{overflow:hidden;height:36px;margin-bottom:1.8rem;position:relative}
+.oscWrap::before,.oscWrap::after{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:1}
+.oscWrap::before{left:0;background:linear-gradient(to right,var(--bg1),transparent)}
+.oscWrap::after{right:0;background:linear-gradient(to left,var(--bg1),transparent)}
+.oscSvg{position:absolute;top:0;left:0;animation:oscScroll 4s linear infinite}
+@keyframes oscScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── CERTS STRIP ── */
+.certStrip{margin-top:2.5rem;border-top:1px solid var(--b);padding-top:1.5rem}
+.certLabel{font-family:var(--fM);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem}
+.certLabel::after{content:'';flex:1;height:1px;background:var(--b)}
+.certList{display:flex;flex-wrap:wrap;gap:.5rem}
+.certItem{font-family:var(--fM);font-size:.65rem;color:var(--t2);border:1px solid var(--b);padding:.35rem .75rem;display:flex;align-items:center;gap:.5rem;transition:border-color .12s,color .12s}
+.certItem:hover{border-color:var(--acc);color:var(--t1)}
+.certItem i{color:var(--acc);font-size:.7rem}
+
+/* ── MINI TERMINAL ── */
+.miniTerm{background:var(--bg);border:1px solid var(--b);font-family:var(--fM);font-size:.72rem;margin-top:1.5rem}
+.miniTermHdr{display:flex;align-items:center;gap:.5rem;padding:.55rem .75rem;border-bottom:1px solid var(--b);background:var(--bg2)}
+.mtDot{width:7px;height:7px;border-radius:50%}
+.mtDot:nth-child(1){background:#ff5f57}
+.mtDot:nth-child(2){background:#febc2e}
+.mtDot:nth-child(3){background:#28c840}
+.miniTermTitle{font-size:.58rem;color:var(--t3);letter-spacing:.08em;margin-left:auto}
+.miniTermOut{padding:.65rem .75rem;min-height:100px;max-height:160px;overflow-y:auto;color:var(--t2);line-height:1.7}
+.mtLine{margin:.08rem 0}
+.mtLine.cmd{color:var(--acc)}
+.mtLine.ok{color:#22c55e}
+.mtLine.err{color:#ef4444}
+.miniTermIn{display:flex;align-items:center;gap:.4rem;padding:.45rem .75rem;border-top:1px solid var(--b)}
+.miniTermIn span{color:var(--acc)}
+.miniTermIn input{flex:1;background:none;border:none;outline:none;color:var(--t1);font-family:var(--fM);font-size:.72rem;caret-color:var(--acc)}
+
+/* ── CURSOR ── */
+#cur{position:fixed;z-index:9997;width:5px;height:5px;border-radius:50%;background:var(--acc);pointer-events:none;transform:translate(-50%,-50%)}
+#curR{position:fixed;z-index:9996;width:24px;height:24px;border-radius:50%;border:1px solid rgba(249,115,22,.35);pointer-events:none;transform:translate(-50%,-50%);transition:width .12s,height .12s,opacity .2s}
+#cur.h{width:8px;height:8px}
+#curR.h{width:40px;height:40px;opacity:.6}
 @media(hover:none){#cur,#curR{display:none}}
 
-/* ── HEADER ──────────────────────────────────────────────── */
+/* ── HEADER ── */
 header{
   position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nav);
   display:flex;align-items:center;justify-content:space-between;
@@ -73,208 +188,246 @@ header{
   background:var(--navBg);border-bottom:1px solid var(--b);
   backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
 }
-.logo{font-family:var(--fM);font-size:.95rem;font-weight:500;letter-spacing:.1em;color:var(--t1);cursor:pointer;text-transform:uppercase;flex-shrink:0}
-.logo::after{content:'_';color:var(--acc);animation:blink 1.1s step-end infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-.nl{display:flex;align-items:center;gap:2px}
+.logo{font-family:var(--fM);font-size:.88rem;font-weight:500;letter-spacing:.18em;color:var(--t1);cursor:pointer;text-transform:uppercase;flex-shrink:0;user-select:none}
+.nl{display:flex;align-items:center;gap:0}
 .dBtn{
-  font-family:var(--fM);font-size:.67rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--t2);padding:.44rem .82rem;border:1px solid var(--b);background:none;
-  cursor:pointer;border-radius:0;white-space:nowrap;
-  transition:color .12s,border-color .12s,background .12s;
+  font-family:var(--fM);font-size:.64rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--t2);padding:.42rem .8rem;border:none;background:none;
+  cursor:pointer;white-space:nowrap;position:relative;
+  transition:color .15s;
 }
-.dBtn:hover{color:var(--t1);border-color:var(--ba)}
-.dBtn.act{color:var(--acc);border-color:var(--acc);background:var(--accDim)}
-.dBtn i{font-size:.55rem;margin-left:5px;opacity:.6;transition:transform .2s var(--snap)}
-.dBtn.act i{transform:rotate(180deg)}
-.nr{display:flex;align-items:center;gap:.4rem}
-.iBtn{
-  width:36px;height:36px;border:1px solid var(--b);border-radius:0;background:none;
-  color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;
-  transition:color .12s,border-color .12s,background .12s;flex-shrink:0;
-}
-.iBtn:hover{color:var(--acc);border-color:var(--acc);background:var(--accDim)}
-.mBtn{display:none;width:38px;height:38px;border:1px solid var(--b);border-radius:0;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px}
-.mBtn span{display:block;height:1px;background:var(--t2);border-radius:0;transition:transform .22s var(--snap),opacity .18s}
+.dBtn:hover{color:var(--t1)}
+.dBtn.act{color:var(--acc)}
+.dBtn::after{content:"";position:absolute;bottom:0;left:.8rem;right:.8rem;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--snap)}
+.dBtn.act::after,.dBtn:hover::after{transform:scaleX(1)}
+.nr{display:flex;align-items:center;gap:.35rem}
+.iBtn{width:34px;height:34px;border:1px solid var(--b);background:none;color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:color .12s,border-color .12s;flex-shrink:0}
+.iBtn:hover{color:var(--acc);border-color:var(--acc)}
+.mBtn{display:none;width:36px;height:36px;border:1px solid var(--b);background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px}
+.mBtn span{display:block;height:1px;background:var(--t2);transition:transform .22s var(--snap),opacity .18s}
 .mBtn.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .mBtn.open span:nth-child(2){opacity:0}
 .mBtn.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 
-/* ── PANEL BACKDROP ──────────────────────────────────────── */
-.dBdrop{position:fixed;top:var(--nav);left:0;right:0;bottom:0;z-index:150;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s}
+/* ── BACKDROP ── */
+.dBdrop{position:fixed;top:var(--nav);left:0;right:0;bottom:0;z-index:150;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s}
 .dBdrop.open{opacity:1;visibility:visible}
 
-/* ── PANELS ──────────────────────────────────────────────── */
+/* ── PANELS ── */
 .dPanel{
   position:fixed;top:var(--nav);left:0;right:0;z-index:160;
   max-height:calc(100svh - var(--nav));overflow-y:auto;overflow-x:hidden;
   -webkit-overflow-scrolling:touch;background:var(--bg1);border-bottom:1px solid var(--b);
-  opacity:0;visibility:hidden;transform:translateY(-6px);
-  transition:opacity .22s var(--snap),visibility .22s,transform .22s var(--snap);
+  opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity .2s var(--snap),visibility .2s,transform .2s var(--snap);
 }
 .dPanel.open{opacity:1;visibility:visible;transform:translateY(0)}
 .dPanel::before{content:"";display:block;height:1px;background:var(--acc);position:sticky;top:0;z-index:1}
-.dPanelInner{max-width:1280px;margin:0 auto;padding:2rem clamp(1.1rem,5vw,4rem) 3.5rem}
-.pnHdr{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--b);margin-bottom:2.5rem}
+.pProgress{height:1px;width:0%;background:var(--acc);position:sticky;top:1px;left:0;z-index:2;margin-bottom:-1px;transition:width .08s linear}
+.dPanelInner{max-width:1200px;margin:0 auto;padding:2.5rem clamp(1.1rem,5vw,4rem) 4.5rem}
+.pnHdr{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--b);margin-bottom:3rem}
 .pnHdrL{display:flex;align-items:baseline;gap:1rem}
-.pnNum{font-family:var(--fM);font-size:.68rem;color:var(--acc);letter-spacing:.15em}
-.pnTitle{font-family:var(--fD);font-size:clamp(1.5rem,3vw,2.25rem);font-weight:800;letter-spacing:-.04em;color:var(--t1)}
-.pnClose{font-family:var(--fM);font-size:.65rem;color:var(--t3);letter-spacing:.08em;border:1px solid var(--b);background:none;padding:.32rem .7rem;border-radius:0;cursor:pointer;text-transform:uppercase;white-space:nowrap;flex-shrink:0;transition:color .12s,border-color .12s}
+.pnNum{font-family:var(--fM);font-size:.6rem;color:var(--acc);letter-spacing:.22em;opacity:.65}
+.pnTitle{font-family:var(--fD);font-size:clamp(1.65rem,3.5vw,2.5rem);font-weight:800;letter-spacing:-.045em;color:var(--t1)}
+.pnClose{font-family:var(--fM);font-size:.6rem;color:var(--t3);letter-spacing:.08em;border:1px solid var(--b);background:none;padding:.26rem .62rem;cursor:pointer;text-transform:uppercase;white-space:nowrap;flex-shrink:0;transition:color .12s,border-color .12s}
 .pnClose:hover{color:var(--acc);border-color:var(--acc)}
 
-/* ── BUTTONS ─────────────────────────────────────────────── */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:.72rem 1.55rem;font-family:var(--fD);font-size:.88rem;font-weight:700;letter-spacing:-.01em;cursor:pointer;border:none;border-radius:0;white-space:nowrap;min-height:44px;transition:transform .18s var(--ease),box-shadow .18s}
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:.7rem 1.5rem;
+  font-family:var(--fD);font-size:.86rem;font-weight:700;letter-spacing:-.01em;
+  cursor:pointer;border:none;white-space:nowrap;min-height:44px;
+  position:relative;overflow:hidden;
+  transition:box-shadow .18s,transform .5s cubic-bezier(.16,1,.3,1);
+}
 .btnP{background:var(--acc);color:#fff}
-.btnP:hover{transform:translateY(-2px);box-shadow:0 6px 24px var(--accStr)}
+.btnP:hover{box-shadow:0 4px 20px var(--accStr)}
 .btnO{background:none;color:var(--t1);border:1px solid var(--ba)}
 .btnO:hover{border-color:var(--acc);color:var(--acc)}
+@keyframes bRipple{to{transform:translate(-50%,-50%) scale(40);opacity:0}}
 
-/* ── HERO ────────────────────────────────────────────────── */
+/* ── HERO ── */
 #home{height:100svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:0 clamp(1.4rem,7vw,8rem);padding-top:var(--nav)}
-/* Mathematical grid — right half */
-#home::before{
-  content:"";position:absolute;right:0;top:0;width:55%;height:100%;pointer-events:none;z-index:0;
-  background-image:repeating-linear-gradient(0deg,var(--b) 0,var(--b) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(90deg,var(--b) 0,var(--b) 1px,transparent 1px,transparent 60px);
-  opacity:.5;
-  mask-image:linear-gradient(to right,transparent 0%,black 35%);
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,black 35%);
+#home::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:
+    radial-gradient(ellipse 55% 100% at 18% 50%,var(--bg) 20%,transparent 75%),
+    radial-gradient(ellipse 30% 80% at 0% 50%,var(--bg) 0%,transparent 100%);
 }
-/* Radial vignette to isolate text */
-#home::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 55% 85% at 28% 50%,var(--bg) 35%,transparent 100%)}
-.hContent{position:relative;z-index:2;max-width:900px;width:100%}
-/* Line-reveal animation */
-.hLine{overflow:hidden;display:block}
-.hLi{display:block;transform:translateY(108%);transition:transform .88s var(--ease)}
-.hFade{opacity:0;transform:translateY(14px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
-.hContent.ready .hLine:nth-child(1) .hLi{transform:none;transition-delay:.06s}
-.hContent.ready .hLine:nth-child(2) .hLi{transform:none;transition-delay:.16s}
-.hContent.ready .hLine:nth-child(3) .hLi{transform:none;transition-delay:.28s}
-.hContent.ready .hFade.d1{opacity:1;transform:none;transition-delay:.38s}
-.hContent.ready .hFade.d2{opacity:1;transform:none;transition-delay:.5s}
-.hContent.ready .hFade.d3{opacity:1;transform:none;transition-delay:.62s}
-.hContent.ready .hFade.d4{opacity:1;transform:none;transition-delay:.74s}
-/* Hero elements */
-.hMeta{font-family:var(--fM);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin-bottom:2rem;display:flex;align-items:center;gap:.9rem}
-.hMeta::before{content:"▸";color:var(--acc);font-size:.7rem}
-.hPulse{width:7px;height:7px;border-radius:50%;background:var(--acc);display:inline-block;animation:gpulse 2.5s ease-in-out infinite;flex-shrink:0}
-@keyframes gpulse{0%,100%{box-shadow:0 0 0 0 var(--accStr)}50%{box-shadow:0 0 0 6px transparent}}
-.hName{font-family:var(--fD);font-size:clamp(3.2rem,13vw,13rem);font-weight:800;letter-spacing:-.055em;line-height:.88;margin-bottom:2.5rem}
+#threeCanvas{
+  position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none;
+  opacity:.28;
+  mask-image:radial-gradient(ellipse 90% 75% at 68% 50%,black 10%,rgba(0,0,0,.5) 45%,transparent 72%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 75% at 68% 50%,black 10%,rgba(0,0,0,.5) 45%,transparent 72%);
+}
+@media(max-width:700px){#threeCanvas{display:none}}
+.hContent{position:relative;z-index:3;max-width:820px;width:100%}
+.hFade{opacity:0;transform:translateY(14px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.hContent.ready .hFade{opacity:1;transform:none}
+.hContent.ready .hFade.d1{transition-delay:.22s}
+.hContent.ready .hFade.d2{transition-delay:.38s}
+.hContent.ready .hFade.d3{transition-delay:.52s}
+.hContent.ready .hFade.d4{transition-delay:.66s}
+/* status dot */
+.hMeta{font-family:var(--fM);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--t2);margin-bottom:1.8rem;display:flex;align-items:center;gap:.75rem}
+.hDot{width:6px;height:6px;border-radius:50%;background:#22c55e;flex-shrink:0;animation:dotPulse 2.8s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.35}}
+/* name */
+.hName{
+  font-family:var(--fD);font-size:clamp(3.4rem,12.5vw,12rem);
+  font-weight:800;letter-spacing:-.055em;line-height:.88;margin-bottom:2rem;
+  display:flex;flex-direction:column;
+}
 .hN1{color:var(--t1)}
 .hN2{color:var(--t2)}
 .aDot{color:var(--acc)}
-.hRoleRow{font-family:var(--fM);font-size:clamp(.78rem,1.3vw,.95rem);color:var(--t2);letter-spacing:.04em;margin-bottom:1.6rem;display:flex;align-items:center;gap:.6rem}
-.hRoleRow::before{content:"//";color:var(--acc);opacity:.6;font-size:.85em}
+/* role */
+.hRoleRow{font-family:var(--fM);font-size:clamp(.75rem,1.1vw,.88rem);color:var(--t2);letter-spacing:.04em;margin-bottom:1.5rem}
+.hRoleRow em{font-style:normal;color:var(--t3);margin-right:.5rem}
 .typed{color:var(--t1)}
-.caret{display:inline-block;width:2px;height:1.1em;background:var(--acc);margin-left:2px;vertical-align:middle;animation:blink 1s step-end infinite}
-.hDesc{font-size:clamp(.87rem,1.2vw,.97rem);color:var(--t2);max-width:450px;line-height:1.78;margin-bottom:2.5rem}
-.hActions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-bottom:2rem}
-.hNav{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
-.hNavPill{font-family:var(--fM);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t2);border:1px solid var(--b);background:none;padding:.38rem .82rem;border-radius:0;cursor:pointer;white-space:nowrap;transition:color .12s,border-color .12s;min-height:34px}
-.hNavPill:hover{color:var(--acc);border-color:var(--acc)}
-.hNavPill i{font-size:.6rem;margin-right:4px;opacity:.6}
+.caret{display:inline-block;width:2px;height:1em;background:var(--acc);margin-left:2px;vertical-align:middle;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+/* desc */
+.hDesc{font-size:clamp(.87rem,1.1vw,.95rem);color:var(--t2);max-width:460px;line-height:1.82;margin-bottom:2rem}
+/* actions */
+.hActions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:1.8rem}
+/* social proof strip */
+.hProof{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.hProofLink{font-family:var(--fM);font-size:.6rem;letter-spacing:.08em;color:var(--t3);display:inline-flex;align-items:center;gap:.38rem;transition:color .15s}
+a.hProofLink:hover{color:var(--t2)}
+.hProofLink i{font-size:.7rem}
+.hProofDiv{color:var(--t3);font-size:.6rem;opacity:.5}
 
-/* ── ABOUT ───────────────────────────────────────────────── */
+/* ── ABOUT ── */
 .aGrid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
-.aText{color:var(--t2);font-size:.97rem;line-height:1.82}
-.aText p+p{margin-top:1rem}
+.aText{color:var(--t2);font-size:.94rem;line-height:1.85}
+.aText p+p{margin-top:1.1rem}
 .aText strong{color:var(--t1);font-weight:600}
 .aText a{color:var(--acc);border-bottom:1px solid var(--accDim);transition:border-color .15s}
 .aText a:hover{border-color:var(--acc)}
-.aStats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--b);margin-top:2rem}
-.aStat{padding:1.1rem .9rem;border-right:1px solid var(--b);text-align:center}
+.aTextLead{color:var(--t1) !important;font-size:.98rem !important}
+.aStats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--b);margin-top:2.5rem}
+.aStat{padding:1.25rem .75rem;border-right:1px solid var(--b);text-align:center;position:relative;transition:background .18s}
 .aStat:last-child{border-right:none}
-.sVal{font-family:var(--fD);font-size:1.85rem;font-weight:800;letter-spacing:-.04em;color:var(--t1)}
-.sLbl{font-family:var(--fM);font-size:.58rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+.aStat:hover{background:var(--bg2)}
+.aStat::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:1px;background:var(--acc);transition:width .3s var(--ease)}
+.aStat:hover::after{width:60%}
+.sIco{font-size:.62rem;color:var(--acc);opacity:.5;display:block;margin-bottom:.4rem}
+.sVal{font-family:var(--fD);font-size:1.9rem;font-weight:800;letter-spacing:-.04em;color:var(--t1)}
+.sLbl{font-family:var(--fM);font-size:.54rem;color:var(--t3);text-transform:uppercase;letter-spacing:.12em;margin-top:4px}
+.aSectionLabel{font-family:var(--fM);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem}
+.aSectionLabel::after{content:'';flex:1;height:1px;background:var(--b)}
 .aSpecWrap{display:flex;flex-direction:column}
-.aSpecRow{display:grid;grid-template-columns:110px 1fr;gap:1.25rem;align-items:start;border-bottom:1px solid var(--b);padding:.82rem 0}
+.aSpecRow{display:grid;grid-template-columns:90px 1fr;gap:1.25rem;align-items:start;border-bottom:1px solid var(--b);padding:.8rem 0;transition:padding-left .15s var(--snap)}
 .aSpecRow:first-child{border-top:1px solid var(--b)}
-.aSpecKey{font-family:var(--fM);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);padding-top:.1rem;flex-shrink:0}
-.aSpecVal{font-size:.87rem;color:var(--t2);line-height:1.55}
-.aSpecVal span{color:var(--t1)}
+.aSpecRow:hover{padding-left:.4rem}
+.aSpecKey{font-family:var(--fM);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);padding-top:.1rem;flex-shrink:0}
+.aSpecVal{font-size:.83rem;color:var(--t2);line-height:1.55}
+.aSpecVal span{color:var(--t1);background-image:linear-gradient(var(--acc),var(--acc));background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;transition:background-size .45s var(--ease) .22s}
+.aSpecRow.ar.v .aSpecVal span{background-size:100% 1px}
+.ar{opacity:0;transform:translateY(20px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+.ar.v{opacity:1;transform:none}
 
-/* ── WORK ────────────────────────────────────────────────── */
+/* ── WORK ── */
 .fBar{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2rem}
-.fBtn{font-family:var(--fM);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:.42rem 1rem;border:1px solid var(--b);background:none;color:var(--t2);cursor:pointer;border-radius:0;min-height:34px;transition:all .12s}
+.fBtn{font-family:var(--fM);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.38rem .95rem;border:1px solid var(--b);background:none;color:var(--t2);cursor:pointer;min-height:34px;transition:all .12s}
 .fBtn.on,.fBtn:hover{color:var(--acc);border-color:var(--acc);background:var(--accDim)}
 .pGrid-wrap{border-top:1px solid var(--b);border-right:1px solid var(--b)}
-.pGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
-.pCard{border-left:2px solid var(--b);border-bottom:1px solid var(--b);padding:1.5rem 1.5rem 1.5rem 1.75rem;position:relative;background:transparent;transition:background .15s,border-left-color .15s}
-.pCard:nth-child(odd){border-right:none}
-.pCard:hover{background:var(--bg2);border-left-color:var(--acc)}
-.pCardMeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}
-.badge{font-family:var(--fM);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:1px solid}
-.bd{color:var(--acc);border-color:var(--accDim);background:var(--accDim)}
+.pGrid{display:grid;grid-template-columns:repeat(2,1fr)}
+.pCard{
+  border-left:1px solid var(--b);border-bottom:1px solid var(--b);
+  padding:1.75rem 1.75rem 1.5rem;position:relative;background:transparent;
+  transition:background .15s,opacity .2s var(--snap),transform .2s var(--snap);
+}
+.pCard:hover{background:var(--bg2)}
+.pCard::before{content:"";position:absolute;left:0;top:0;width:1px;height:0;background:var(--acc);transition:height .4s var(--snap)}
+.pCard:hover::before{height:100%}
+.pCard.hiding{opacity:0;transform:scale(.97);pointer-events:none}
+.pCard.hide{display:none}
+.pCardMeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem}
+.badge{font-family:var(--fM);font-size:.54rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1px solid}
+.bd{color:var(--acc);border-color:var(--accDim)}
 .bw{color:var(--t2);border-color:var(--b)}
 .bi{color:var(--t3);border-color:var(--b)}
-.pYr{font-family:var(--fM);font-size:.64rem;color:var(--t3)}
-.pName{font-family:var(--fD);font-size:1.05rem;font-weight:700;letter-spacing:-.03em;color:var(--t1);margin-bottom:.4rem}
-.pDesc{font-size:.84rem;color:var(--t2);line-height:1.62;margin-bottom:.9rem}
+.pYr{font-family:var(--fM);font-size:.6rem;color:var(--t3)}
+.pName{font-family:var(--fD);font-size:1.08rem;font-weight:700;letter-spacing:-.03em;color:var(--t1);margin-bottom:1rem;line-height:1.25}
+/* case study grid */
+.pCase{display:flex;flex-direction:column;margin-bottom:1rem;border:1px solid var(--b)}
+.pCaseRow{display:grid;grid-template-columns:70px 1fr;gap:.75rem;padding:.48rem .7rem;border-bottom:1px solid var(--b);align-items:start}
+.pCaseRow:last-child{border-bottom:none}
+.pCaseKey{font-family:var(--fM);font-size:.53rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:.12rem}
+.pCaseVal{font-size:.79rem;color:var(--t2);line-height:1.5}
+.pCaseVal strong{color:var(--t1);font-weight:500}
 .pTags{display:flex;flex-wrap:wrap;gap:.28rem;margin-bottom:.9rem}
-.chip{font-family:var(--fM);font-size:.6rem;color:var(--t3);border:1px solid var(--b);border-radius:0;padding:2px 7px;letter-spacing:.03em;transition:color .12s,border-color .12s}
-.pCard:hover .chip{color:var(--t2);border-color:var(--ba)}
-.pLink{font-family:var(--fM);font-size:.69rem;color:var(--t3);letter-spacing:.05em;display:inline-flex;align-items:center;gap:6px;transition:color .12s,gap .15s}
+.chip{font-family:var(--fM);font-size:.56rem;color:var(--t3);border:1px solid var(--b);padding:2px 7px;letter-spacing:.03em;transition:color .12s}
+.pCard:hover .chip{color:var(--t2)}
+.pLink{font-family:var(--fM);font-size:.64rem;color:var(--t3);letter-spacing:.05em;display:inline-flex;align-items:center;gap:6px;transition:color .15s,gap .15s}
 .pLink:hover{color:var(--acc);gap:10px}
 .pLink.off{pointer-events:none}
-.pCard.hide{display:none}
 
-/* ── EXPERIENCE ──────────────────────────────────────────── */
-.tl{position:relative;padding-left:2.5rem}
-.tl::before{content:"";position:absolute;left:0;top:4px;bottom:0;width:1px;background:var(--b)}
-.ti{position:relative;padding-bottom:2.5rem}
+/* ── EXPERIENCE ── */
+.tl{position:relative;padding-left:2rem}
+.tl::before{content:"";position:absolute;left:0;top:6px;bottom:0;width:1px;background:var(--b)}
+.ti{position:relative;padding-bottom:2.75rem}
 .ti:last-child{padding-bottom:0}
-.ti::before{content:"";position:absolute;left:calc(-2.5rem - 4px);top:4px;width:9px;height:9px;border-radius:0;background:var(--bg1);border:1.5px solid var(--acc);transition:background .18s}
-.ti:hover::before{background:var(--acc)}
-.tiP{font-family:var(--fM);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:.35rem}
-.tiR{font-family:var(--fD);font-size:1.05rem;font-weight:700;letter-spacing:-.025em;color:var(--t1);margin-bottom:.15rem}
-.tiO{font-family:var(--fM);font-size:.77rem;color:var(--t2);margin-bottom:.6rem;letter-spacing:.04em}
-.tiD{font-size:.87rem;color:var(--t2);line-height:1.68;max-width:580px}
+.ti::before{content:"";position:absolute;left:calc(-2rem - 3px);top:5px;width:7px;height:7px;background:var(--bg1);border:1px solid var(--ba);transition:background .2s,border-color .2s}
+.ti:hover::before{background:var(--acc);border-color:var(--acc)}
+.tiHead{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.25rem}
+.tiR{font-family:var(--fD);font-size:1.05rem;font-weight:700;letter-spacing:-.025em;color:var(--t1)}
+.tiP{font-family:var(--fM);font-size:.6rem;letter-spacing:.1em;color:var(--t3);white-space:nowrap}
+.tiO{font-family:var(--fM);font-size:.74rem;color:var(--acc);margin-bottom:.65rem;letter-spacing:.02em}
+.tiD{font-size:.86rem;color:var(--t2);line-height:1.72;max-width:580px}
+.tiImpact{margin-top:.6rem;font-family:var(--fM);font-size:.7rem;color:var(--t2);display:flex;align-items:flex-start;gap:.45rem;line-height:1.5}
+.tiImpact::before{content:"↳";color:var(--acc);flex-shrink:0;margin-top:.02em}
 
-/* ── CONTACT ─────────────────────────────────────────────── */
-.cGrid{display:grid;grid-template-columns:1fr 1.35fr;gap:4rem;align-items:start}
-.cLede{font-size:.96rem;color:var(--t2);line-height:1.8;margin-bottom:2rem}
+/* ── CONTACT ── */
+.cGrid{display:grid;grid-template-columns:1fr 1.4fr;gap:4.5rem;align-items:start}
+.cLede{font-size:.94rem;color:var(--t2);line-height:1.82;margin-bottom:2rem}
 .cLinks{display:flex;flex-direction:column;border-top:1px solid var(--b)}
-.cl{display:flex;align-items:center;gap:12px;padding:1rem 0;border-bottom:1px solid var(--b);font-family:var(--fM);font-size:.78rem;color:var(--t2);transition:color .12s,padding-left .15s;overflow-wrap:anywhere}
-.cl i{color:var(--acc);font-size:.85rem;flex-shrink:0;width:16px;text-align:center}
-.cl:hover{color:var(--t1);padding-left:.55rem}
-.cf{display:flex;flex-direction:column;gap:.85rem}
-.fg{display:flex;flex-direction:column;gap:.35rem}
-.fg label{font-family:var(--fM);font-size:.62rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em}
-.cf input,.cf textarea{background:var(--bg2);border:1px solid var(--b);border-radius:0;color:var(--t1);font-family:var(--fB);font-size:.92rem;padding:10px 13px;outline:none;width:100%;transition:border-color .15s}
+.cl{display:flex;align-items:center;gap:12px;padding:1rem 0;border-bottom:1px solid var(--b);font-family:var(--fM);font-size:.75rem;color:var(--t2);transition:color .12s,padding-left .15s;overflow-wrap:anywhere}
+.cl i{color:var(--acc);font-size:.8rem;flex-shrink:0;width:16px;text-align:center}
+.cl:hover{color:var(--t1);padding-left:.5rem}
+.cf{display:flex;flex-direction:column;gap:.8rem}
+.fg{display:flex;flex-direction:column;gap:.3rem;position:relative}
+.fg label{font-family:var(--fM);font-size:.58rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em}
+.cf input,.cf textarea{background:var(--bg2);border:1px solid var(--b);color:var(--t1);font-family:var(--fB);font-size:.9rem;padding:10px 13px;outline:none;width:100%;transition:border-color .15s}
 .cf input::placeholder,.cf textarea::placeholder{color:var(--t3)}
 .cf input:focus,.cf textarea:focus{border-color:var(--acc)}
 .cf textarea{min-height:110px;resize:vertical}
 .fRow{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
-.pnFooter{margin-top:3rem;padding-top:1.75rem;border-top:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
-.fCopy{font-family:var(--fM);font-size:.68rem;color:var(--t3)}
+.fScan{display:block;position:absolute;bottom:0;left:-100%;width:100%;height:1px;background:linear-gradient(to right,transparent,var(--acc),transparent);pointer-events:none;transition:left .45s cubic-bezier(.4,0,.2,1)}
+.pnFooter{margin-top:3.5rem;padding-top:1.75rem;border-top:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.fCopy{font-family:var(--fM);font-size:.63rem;color:var(--t3)}
 .fSoc{display:flex;gap:2px}
-.fSoc a{width:36px;height:36px;border:1px solid var(--b);background:none;color:var(--t2);font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;border-radius:0;transition:all .12s}
-.fSoc a:hover{color:var(--acc);border-color:var(--acc);background:var(--accDim)}
+.fSoc a{width:34px;height:34px;border:1px solid var(--b);background:none;color:var(--t2);font-size:.8rem;display:inline-flex;align-items:center;justify-content:center;transition:all .12s}
+.fSoc a:hover{color:var(--acc);border-color:var(--acc)}
 
-/* ── MOBILE NAV ──────────────────────────────────────────── */
+/* ── MOBILE NAV ── */
 .mOvl{display:none;position:fixed;inset:0;z-index:190;background:rgba(0,0,0,.6);opacity:0;transition:opacity .28s ease}
 .mOvl.open{display:block;opacity:1}
-.mNav{position:fixed;top:0;right:0;bottom:0;z-index:195;width:min(288px,84vw);background:var(--bg1);border-left:1px solid var(--b);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .34s var(--ease);overflow-y:auto}
+.mNav{position:fixed;top:0;right:0;bottom:0;z-index:195;width:min(280px,84vw);background:var(--bg1);border-left:1px solid var(--b);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .3s var(--ease);overflow-y:auto}
 .mNav.open{transform:translateX(0)}
-.mNavH{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem;border-bottom:1px solid var(--b);flex-shrink:0}
+.mNavH{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.3rem;border-bottom:1px solid var(--b);flex-shrink:0}
 .mNavL{flex:1;display:flex;flex-direction:column;padding:.5rem 0}
-.mNavL button{display:flex;align-items:center;gap:1rem;padding:1rem 1.4rem;width:100%;font-family:var(--fD);font-size:1.1rem;font-weight:700;letter-spacing:-.02em;color:var(--t2);background:none;border:none;border-left:2px solid transparent;cursor:pointer;text-align:left;transition:color .15s,border-color .15s,background .15s,padding-left .15s}
-.mNavL button em{font-family:var(--fM);font-size:.6rem;font-style:normal;color:var(--acc);letter-spacing:.1em;opacity:.8}
-.mNavL button:hover{color:var(--t1);background:var(--bg2);border-left-color:var(--acc);padding-left:1.8rem}
-.mNavF{border-top:1px solid var(--b);padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.7rem;flex-shrink:0;padding-bottom:max(1.4rem,env(safe-area-inset-bottom,1.4rem))}
+.mNavL button{display:flex;align-items:center;gap:1rem;padding:.95rem 1.3rem;width:100%;font-family:var(--fD);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:var(--t2);background:none;border:none;border-left:2px solid transparent;cursor:pointer;text-align:left;transition:color .15s,border-color .15s,background .15s}
+.mNavL button em{font-family:var(--fM);font-size:.56rem;font-style:normal;color:var(--acc);letter-spacing:.14em;opacity:.7}
+.mNavL button:hover{color:var(--t1);background:var(--bg2);border-left-color:var(--acc)}
+.mNavF{border-top:1px solid var(--b);padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.7rem;flex-shrink:0;padding-bottom:max(1.4rem,env(safe-area-inset-bottom,1.4rem))}
 .mNavS{display:flex;gap:2px}
-.mNavS a{width:40px;height:40px;border:1px solid var(--b);background:none;color:var(--t2);font-size:.85rem;display:flex;align-items:center;justify-content:center;border-radius:0;transition:all .12s}
-.mNavS a:hover{color:var(--acc);border-color:var(--acc);background:var(--accDim)}
-.mNavT{display:flex;align-items:center;gap:10px;font-family:var(--fM);font-size:.72rem;color:var(--t2);padding:.75rem 1rem;border:1px solid var(--b);background:none;cursor:pointer;border-radius:0;transition:all .12s;min-height:44px;text-align:left;width:100%;letter-spacing:.06em}
-.mNavT:hover{color:var(--acc);border-color:var(--acc);background:var(--accDim)}
-.mNavT i{font-size:.9rem;color:var(--acc);width:16px}
+.mNavS a{width:38px;height:38px;border:1px solid var(--b);background:none;color:var(--t2);font-size:.8rem;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.mNavS a:hover{color:var(--acc);border-color:var(--acc)}
+.mNavT{display:flex;align-items:center;gap:10px;font-family:var(--fM);font-size:.68rem;color:var(--t2);padding:.72rem 1rem;border:1px solid var(--b);background:none;cursor:pointer;transition:all .12s;min-height:44px;text-align:left;width:100%;letter-spacing:.06em}
+.mNavT:hover{color:var(--acc);border-color:var(--acc)}
+.mNavT i{font-size:.86rem;color:var(--acc);width:16px}
 
-/* ── REVEALS ─────────────────────────────────────────────── */
-.sr{opacity:0;transform:translateY(20px);transition:opacity .58s var(--ease),transform .58s var(--ease);transition-delay:var(--d,0ms)}
-.srL{opacity:0;transform:translateX(-20px);transition:opacity .54s var(--ease),transform .54s var(--ease);transition-delay:var(--d,0ms)}
-.srR{opacity:0;transform:translateX(20px);transition:opacity .54s var(--ease),transform .54s var(--ease);transition-delay:var(--d,0ms)}
-.sr.v,.srL.v,.srR.v{opacity:1;transform:none}
+/* ── REVEALS ── */
+.sr{opacity:0;clip-path:inset(0 0 100% 0);transition:opacity .4s var(--ease),clip-path .6s var(--ease);transition-delay:var(--d,0ms)}
+.srL{opacity:0;transform:translateX(-16px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:var(--d,0ms)}
+.srR{opacity:0;transform:translateX(16px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:var(--d,0ms)}
+.sr.v{opacity:1;clip-path:inset(0 0 0% 0)}
+.srL.v,.srR.v{opacity:1;transform:none}
 
-/* ── RESPONSIVE ──────────────────────────────────────────── */
+/* ── RESPONSIVE ── */
 @media(max-width:980px){
   .nl{display:none}
   .mBtn{display:flex}
@@ -290,38 +443,116 @@ header{
   .pnFooter{flex-direction:column;align-items:flex-start;gap:1rem}
 }
 @media(max-width:700px){
-  :root{--nav:58px}
+  :root{--nav:56px}
   header{padding:0 1rem}
   #home{padding:0 1.2rem;padding-top:var(--nav)}
-  .hMeta{font-size:.62rem;margin-bottom:1.4rem}
-  .hName{font-size:clamp(2.9rem,16vw,5.5rem);margin-bottom:1.8rem}
-  .hDesc{font-size:.87rem;max-width:100%;margin-bottom:2rem}
-  .hActions{gap:.5rem;margin-bottom:1.5rem}
-  .hActions .btn{padding:.62rem 1.2rem;font-size:.82rem;min-height:42px}
-  .dPanelInner{padding:1.75rem 1.1rem 2.5rem}
-  .pnTitle{font-size:1.45rem}
+  .hMeta{font-size:.58rem;margin-bottom:1.4rem}
+  .hName{font-size:clamp(2.8rem,15vw,5rem);margin-bottom:1.5rem}
+  .hDesc{font-size:.87rem;max-width:100%;margin-bottom:1.5rem}
+  .hActions{gap:.5rem;margin-bottom:1.4rem}
+  .hActions .btn{padding:.62rem 1.15rem;font-size:.82rem;min-height:42px}
+  .hProof{gap:.65rem}
+  .dPanelInner{padding:1.75rem 1rem 3.5rem}
+  .pnTitle{font-size:1.4rem}
   .pnHdr{margin-bottom:2rem}
-  .aSpecRow{grid-template-columns:85px 1fr;gap:.9rem}
-  .aStats{grid-template-columns:repeat(2,1fr)}
-  .fBar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin:0 -1.1rem;padding:0 1.1rem 4px;margin-bottom:1.5rem}
+  .aSpecRow{grid-template-columns:78px 1fr;gap:.75rem}
+  .pCaseRow{grid-template-columns:60px 1fr}
+  .fBar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem;padding:0 1rem 4px;margin-bottom:1.5rem}
   .fBar::-webkit-scrollbar{display:none}
   .fBtn{flex-shrink:0}
   .cf input,.cf textarea{font-size:1rem}
+  .tiHead{flex-direction:column;gap:.12rem}
+}
+@media(max-width:380px){
+  .hName{font-size:clamp(2.4rem,17vw,3.6rem)}
+  .hProof{flex-direction:column;gap:.35rem;align-items:flex-start}
 }
 @supports(padding:max(0px)){.pnFooter{padding-bottom:max(1.5rem,env(safe-area-inset-bottom))}}
+
+/* ── LENS ── */
+.dPanelLens{overflow:hidden}
+.lensWrap{position:relative;width:100%;height:calc(100svh - var(--nav));overflow:hidden;cursor:crosshair;background:var(--bg)}
+.lensGrid{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(0deg,rgba(128,128,128,.07) 0,rgba(128,128,128,.07) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(90deg,rgba(128,128,128,.07) 0,rgba(128,128,128,.07) 1px,transparent 1px,transparent 60px)}
+.lensGrid::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,transparent 30%,rgba(0,0,0,.8) 100%)}
+#lensTrail{position:absolute;inset:0;pointer-events:none;z-index:1}
+.lensCenter{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:20;transition:opacity .4s ease}
+.lensCenter.hidden{opacity:0}
+.lensEye{font-size:1.8rem;color:var(--acc);opacity:.22;margin-bottom:.75rem;line-height:1;animation:lensRotate 8s linear infinite}
+@keyframes lensRotate{to{transform:rotate(360deg)}}
+.lensTitle{font-family:var(--fD);font-size:clamp(2.8rem,9vw,7.5rem);font-weight:800;letter-spacing:-.055em;line-height:.9;color:var(--acc);margin-bottom:1.2rem}
+.lensSub{font-family:var(--fM);font-size:.7rem;letter-spacing:.14em;color:rgba(240,240,240,.18);text-transform:uppercase}
+.lensClose{position:absolute;top:1.25rem;right:clamp(1.1rem,5vw,4rem);z-index:30}
+.lCard{position:absolute;pointer-events:none;will-change:transform,opacity;transform-origin:center center}
+.lCard-inner{width:100%;height:100%;border-radius:12px;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 4px 12px rgba(0,0,0,.5),0 20px 56px rgba(0,0,0,.85);background:#111}
+.lCard-ring{position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);z-index:2;pointer-events:none}
+.lCard img{width:100%;height:100%;object-fit:cover;display:block}
+.lCard-ph{width:100%;height:100%;background:linear-gradient(135deg,#141414,#1a1a1a);display:flex;align-items:center;justify-content:center;font-size:2rem;color:rgba(249,115,22,.14)}
+@media(max-width:700px){.lensTitle{font-size:clamp(2.4rem,14vw,4rem)}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-  .hLi{transform:none!important}
   .hFade{opacity:1!important;transform:none!important}
+  .sr{clip-path:none!important;opacity:1!important}
 }
 </style>
 </head>
 <body>
 
-<!-- LOADER -->
+<!-- LOADER (terminal boot) -->
 <div id="ld">
-  <div id="ldName"></div>
-  <div id="ldBar"></div>
+  <div class="termBoot">
+    <div class="tbHeader">&gt; RITHVIK_REDDY.SYS</div>
+    <div class="termLine" id="tl0"><span class="termTag">[INIT]</span><span>Initializing system...</span><span class="termOk">OK</span></div>
+    <div class="termLine" id="tl1"><span class="termTag">[HW]</span><span>Loading hardware modules...</span><span class="termOk">OK</span></div>
+    <div class="termLine" id="tl2"><span class="termTag">[SW]</span><span>Loading software stack...</span><span class="termOk">OK</span></div>
+    <div class="termLine" id="tl3"><span class="termTag">[AI]</span><span>Connecting AI subsystems...</span><span class="termOk">OK</span></div>
+    <div class="termLine" id="tl4"><span class="termTag">[NET]</span><span>Establishing network link...</span><span class="termOk">OK</span></div>
+    <div class="termLine" id="tl5"><span class="termTag">[RDY]</span><span>System ready.</span><span class="termOk">■</span></div>
+    <div class="termBar"></div>
+  </div>
+  <button class="termSkip" id="ldSkip">Skip ↵</button>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div class="cmdOverlay" id="cmdOverlay">
+  <div class="cmdBox" id="cmdBox">
+    <div class="cmdSearch">
+      <i class="fas fa-terminal"></i>
+      <input type="text" id="cmdInput" placeholder="Type a command or search..." autocomplete="off" spellcheck="false">
+      <span class="cmdKbd">ESC</span>
+    </div>
+    <div class="cmdList" id="cmdList">
+      <div class="cmdSection">Navigate</div>
+      <div class="cmdItem" data-action="panel:about"><i class="fas fa-user"></i><span>About</span></div>
+      <div class="cmdItem" data-action="panel:work"><i class="fas fa-briefcase"></i><span>Work</span></div>
+      <div class="cmdItem" data-action="panel:experience"><i class="fas fa-timeline"></i><span>Experience</span></div>
+      <div class="cmdItem" data-action="panel:contact"><i class="fas fa-envelope"></i><span>Contact</span></div>
+      <div class="cmdItem" data-action="panel:lens"><i class="fas fa-eye"></i><span>Through My Lens</span></div>
+      <div class="cmdSection">Links</div>
+      <div class="cmdItem" data-action="link:https://github.com/rithvikreddy1408"><i class="fab fa-github"></i><span>GitHub</span><span class="cmdItemHint">↗</span></div>
+      <div class="cmdItem" data-action="link:https://www.linkedin.com/in/rithvik-reddy-737674307/"><i class="fab fa-linkedin"></i><span>LinkedIn</span><span class="cmdItemHint">↗</span></div>
+      <div class="cmdItem" data-action="link:mailto:rithvikreddy1408@gmail.com"><i class="fas fa-envelope"></i><span>Email</span><span class="cmdItemHint">↗</span></div>
+      <div class="cmdSection">Actions</div>
+      <div class="cmdItem" data-action="theme"><i class="fas fa-circle-half-stroke"></i><span>Toggle Theme</span><span class="cmdItemHint">T</span></div>
+      <div class="cmdItem" data-action="shortcuts"><i class="fas fa-keyboard"></i><span>Keyboard Shortcuts</span><span class="cmdItemHint">?</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- KEYBOARD SHORTCUTS OVERLAY -->
+<div class="kbdOverlay" id="kbdOverlay">
+  <div class="kbdBox">
+    <div class="kbdTitle">Keyboard Shortcuts</div>
+    <div class="kbdGrid">
+      <div class="kbdRow"><span class="kbdDesc">Command palette</span><div class="kbdKeys"><span class="kbdKey">⌘</span><span class="kbdKey">K</span></div></div>
+      <div class="kbdRow"><span class="kbdDesc">Close panel / overlay</span><div class="kbdKeys"><span class="kbdKey">Esc</span></div></div>
+      <div class="kbdRow"><span class="kbdDesc">Keyboard shortcuts</span><div class="kbdKeys"><span class="kbdKey">?</span></div></div>
+      <div class="kbdRow"><span class="kbdDesc">Toggle theme</span><div class="kbdKeys"><span class="kbdKey">T</span></div></div>
+      <div class="kbdRow"><span class="kbdDesc">Open About</span><div class="kbdKeys"><span class="kbdKey">1</span></div></div>
+      <div class="kbdRow"><span class="kbdDesc">Open Work</span><div class="kbdKeys"><span class="kbdKey">2</span></div></div>
+      <div class="kbdRow"><span class="kbdDesc">Open Experience</span><div class="kbdKeys"><span class="kbdKey">3</span></div></div>
+      <div class="kbdRow"><span class="kbdDesc">Open Contact</span><div class="kbdKeys"><span class="kbdKey">4</span></div></div>
+    </div>
+  </div>
 </div>
 
 <!-- CURSOR -->
@@ -331,10 +562,11 @@ header{
 <header id="hdr">
   <div class="logo" id="logoBtn">RR</div>
   <nav class="nl" aria-label="Main navigation">
-    <button class="dBtn" data-panel="about">About <i class="fas fa-chevron-down"></i></button>
-    <button class="dBtn" data-panel="work">Work <i class="fas fa-chevron-down"></i></button>
-    <button class="dBtn" data-panel="experience">Experience <i class="fas fa-chevron-down"></i></button>
-    <button class="dBtn" data-panel="contact">Contact <i class="fas fa-chevron-down"></i></button>
+    <button class="dBtn" data-panel="about">About</button>
+    <button class="dBtn" data-panel="work">Work</button>
+    <button class="dBtn" data-panel="experience">Experience</button>
+    <button class="dBtn" data-panel="contact">Contact</button>
+    <button class="dBtn dBtnLens" data-panel="lens"><svg viewBox="0 0 16 16" fill="none" style="width:9px;height:9px;display:inline-block;vertical-align:middle;margin-right:4px" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="3.2" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="1.1" fill="currentColor"/></svg>Lens</button>
   </nav>
   <div class="nr">
     <button class="iBtn" id="themeBtn" aria-label="Toggle theme"><i id="themeIco" class="fas fa-sun"></i></button>
@@ -342,162 +574,329 @@ header{
   </div>
 </header>
 
-<!-- BACKDROP -->
 <div class="dBdrop" id="dBdrop"></div>
 
-<!-- ══ PANEL: ABOUT ════════════════════════════════════════ -->
+<!-- ══ PANEL: ABOUT ══ -->
 <div class="dPanel" id="panel-about" role="dialog" aria-label="About">
+  <div class="pProgress"></div>
   <div class="dPanelInner">
     <div class="pnHdr">
       <div class="pnHdrL"><span class="pnNum">01</span><h2 class="pnTitle">About</h2></div>
-      <button class="pnClose" onclick="closePanel()">× ESC</button>
+      <button class="pnClose" onclick="closePanel()">ESC</button>
     </div>
     <div class="aGrid">
       <div>
-        <div class="aText srL">
-          <p>I'm a second-year engineering student at <strong>SIET, Hyderabad</strong>, working at the intersection of embedded hardware and applied AI. I build systems that move from schematic to deployment — not just prototypes that sit on a bench.</p>
-          <p>Currently interning at <a href="https://github.com/TPULIGILLA-YOTZERON" target="_blank" rel="noopener">YOTZERON</a> doing product development, and mentoring juniors at the Robotics Hub. My work spans <strong>IoT infrastructure, LLM integrations, and physical product engineering</strong>.</p>
-          <p>I'm drawn to problems that require both a soldering iron and a Python interpreter.</p>
+        <div class="aText">
+          <p class="ar aTextLead">I'm a second-year engineering student at <strong>SIET, Hyderabad</strong>, working at the intersection of embedded hardware and applied AI. I build systems that move from schematic to deployment — not just prototypes that sit on a bench.</p>
+          <p class="ar">Currently interning at <a href="https://github.com/TPULIGILLA-YOTZERON" target="_blank" rel="noopener">YOTZERON</a> doing product development, and mentoring juniors at the Robotics Hub. My work spans <strong>IoT infrastructure, LLM integrations, and physical product engineering</strong>.</p>
+          <p class="ar">I'm drawn to problems that require both a soldering iron and a Python interpreter.</p>
         </div>
-        <div class="aStats sr" style="--d:80ms">
-          <div class="aStat"><div class="sVal" data-count="10" data-s="+">0</div><div class="sLbl">Projects</div></div>
-          <div class="aStat"><div class="sVal" data-count="2" data-s="+">0</div><div class="sLbl">Years</div></div>
-          <div class="aStat"><div class="sVal" data-count="5" data-s="+">0</div><div class="sLbl">Events</div></div>
-          <div class="aStat"><div class="sVal" data-count="2" data-s="">0</div><div class="sLbl">Awards</div></div>
+        <div class="aStats ar">
+          <div class="aStat"><i class="fas fa-code-branch sIco"></i><div class="sVal" data-count="10" data-s="+">0</div><div class="sLbl">Projects</div></div>
+          <div class="aStat"><i class="fas fa-calendar-alt sIco"></i><div class="sVal" data-count="2" data-s="+">0</div><div class="sLbl">Years</div></div>
+          <div class="aStat"><i class="fas fa-microchip sIco"></i><div class="sVal" data-count="5" data-s="+">0</div><div class="sLbl">Events</div></div>
+          <div class="aStat"><i class="fas fa-trophy sIco"></i><div class="sVal" data-count="2" data-s="">0</div><div class="sLbl">Awards</div></div>
         </div>
       </div>
-      <div class="aSpecWrap srR">
-        <div class="aSpecRow"><span class="aSpecKey">Hardware</span><span class="aSpecVal"><span>ESP32, Raspberry Pi, Arduino</span>, NodeMCU, Servo Control, Sensors, Schematics</span></div>
-        <div class="aSpecRow"><span class="aSpecKey">Firmware</span><span class="aSpecVal"><span>C, Embedded C</span>, Arduino IDE, MQTT</span></div>
-        <div class="aSpecRow"><span class="aSpecKey">Software</span><span class="aSpecVal"><span>Python, React.js, Flask, Java</span>, Ollama / LLMs, SQL, ETL</span></div>
-        <div class="aSpecRow"><span class="aSpecKey">Cloud</span><span class="aSpecVal"><span>Firebase, REST APIs</span>, Git, Web Dashboards</span></div>
-        <div class="aSpecRow"><span class="aSpecKey">Focus</span><span class="aSpecVal"><span>IoT Systems, AI Integration</span>, Embedded Hardware, Product Dev</span></div>
-        <div class="aSpecRow"><span class="aSpecKey">Location</span><span class="aSpecVal"><span>Hyderabad, India</span> · Open to Remote / Relocation</span></div>
+      <div>
+        <div class="aSectionLabel ar">Stack · PCB View</div>
+        <div class="pcbBoard ar">
+          <div class="pcbChipGrid">
+            <div class="icChip">
+              <div class="icLabel"><span class="icRef">U1</span> Hardware</div>
+              <div class="icPin"><span class="icPinMark"></span>ESP32 / NodeMCU</div>
+              <div class="icPin"><span class="icPinMark"></span>Raspberry Pi</div>
+              <div class="icPin"><span class="icPinMark"></span>Arduino Uno/Nano</div>
+              <div class="icPin"><span class="icPinMark"></span>Servo Control</div>
+              <div class="icPin"><span class="icPinMark"></span>Sensors Array</div>
+            </div>
+            <div class="icChip">
+              <div class="icLabel"><span class="icRef">U2</span> Firmware</div>
+              <div class="icPin"><span class="icPinMark"></span>C / Embedded C</div>
+              <div class="icPin"><span class="icPinMark"></span>Arduino IDE</div>
+              <div class="icPin"><span class="icPinMark"></span>MQTT Protocol</div>
+              <div class="icPin"><span class="icPinMark"></span>I2C / SPI / UART</div>
+            </div>
+            <div class="icChip">
+              <div class="icLabel"><span class="icRef">U3</span> Software</div>
+              <div class="icPin"><span class="icPinMark"></span>Python / Flask</div>
+              <div class="icPin"><span class="icPinMark"></span>React.js</div>
+              <div class="icPin"><span class="icPinMark"></span>Java / Swing</div>
+              <div class="icPin"><span class="icPinMark"></span>Ollama / LLMs</div>
+              <div class="icPin"><span class="icPinMark"></span>SQL / ETL</div>
+            </div>
+            <div class="icChip">
+              <div class="icLabel"><span class="icRef">U4</span> Cloud</div>
+              <div class="icPin"><span class="icPinMark"></span>Firebase RTDB</div>
+              <div class="icPin"><span class="icPinMark"></span>REST APIs</div>
+              <div class="icPin"><span class="icPinMark"></span>Git / GitHub</div>
+              <div class="icPin"><span class="icPinMark"></span>Web Dashboards</div>
+            </div>
+          </div>
+          <div class="pcbFocus">
+            <div class="pcbFocusLabel">U5 · Focus</div>
+            <div class="pcbFocusPins">
+              <span class="pcbFocusPin">IoT Systems</span>
+              <span class="pcbFocusPin">AI Integration</span>
+              <span class="pcbFocusPin">Embedded Hardware</span>
+              <span class="pcbFocusPin">Product Dev</span>
+              <span class="pcbFocusPin">Hyderabad · Remote / Relocation</span>
+            </div>
+          </div>
+        </div>
+        <div class="ghWrap ar">
+          <div class="ghLabel"><span>GitHub Activity</span><span style="color:var(--acc);font-size:.56rem">rithvikreddy1408</span></div>
+          <div class="ghMap" id="ghMap"></div>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══ PANEL: WORK ══════════════════════════════════════════ -->
+<!-- ══ PANEL: WORK ══ -->
 <div class="dPanel" id="panel-work" role="dialog" aria-label="Work">
+  <div class="pProgress"></div>
   <div class="dPanelInner">
     <div class="pnHdr">
       <div class="pnHdrL"><span class="pnNum">02</span><h2 class="pnTitle">Work</h2></div>
-      <button class="pnClose" onclick="closePanel()">× ESC</button>
+      <button class="pnClose" onclick="closePanel()">ESC</button>
     </div>
     <div class="fBar">
       <button class="fBtn on" data-f="all">All</button>
       <button class="fBtn" data-f="sw">Software</button>
       <button class="fBtn" data-f="hw">Hardware</button>
     </div>
-    <div class="pGrid-wrap">
-      <div class="pGrid">
-        <div class="pCard sr" data-cat="sw" style="--d:0ms">
-          <div class="pCardMeta"><span class="badge bd">Completed</span><span class="pYr">2025</span></div>
-          <div class="pName">Therapy AI</div>
-          <div class="pDesc">Virtual nurse assistant powered by local LLMs. Analyzes symptoms and medical images to provide intelligent care guidance — runs entirely offline via Ollama.</div>
-          <div class="pTags"><span class="chip">Ollama</span><span class="chip">React</span><span class="chip">Flask</span><span class="chip">Python</span></div>
-          <a href="https://github.com/rithvikreddy1408/Therapy-AI" target="_blank" rel="noopener" class="pLink">View on GitHub <i class="fas fa-arrow-right"></i></a>
+    <div class="oscWrap" aria-hidden="true">
+      <svg class="oscSvg" height="36" width="2400" viewBox="0 0 2400 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polyline points="0,18 30,18 30,6 70,6 70,30 110,30 110,18 150,18 150,6 190,6 190,30 230,30 230,18 270,18 270,6 310,6 310,30 350,30 350,18 390,18 390,6 430,6 430,30 470,30 470,18 510,18 510,6 550,6 550,30 590,30 590,18 630,18 630,6 670,6 670,30 710,30 710,18 750,18 750,6 790,6 790,30 830,30 830,18 870,18 870,6 910,6 910,30 950,30 950,18 990,18 990,6 1030,6 1030,30 1070,30 1070,18 1110,18 1110,6 1150,6 1150,30 1190,30 1190,18 1230,18 1230,6 1270,6 1270,30 1310,30 1310,18 1350,18 1350,6 1390,6 1390,30 1430,30 1430,18 1470,18 1470,6 1510,6 1510,30 1550,30 1550,18 1590,18 1590,6 1630,6 1630,30 1670,30 1670,18 1710,18 1710,6 1750,6 1750,30 1790,30 1790,18 1830,18 1830,6 1870,6 1870,30 1910,30 1910,18 1950,18 1950,6 1990,6 1990,30 2030,30 2030,18 2070,18 2070,6 2110,6 2110,30 2150,30 2150,18 2190,18 2190,6 2230,6 2230,30 2270,30 2270,18 2310,18 2310,6 2350,6 2350,30 2390,30 2390,18 2400,18" stroke="var(--acc)" stroke-width="1" stroke-opacity="0.3"/>
+      </svg>
+    </div>
+    <div class="pGrid-wrap"><div class="pGrid">
+
+      <div class="pCard sr" data-cat="sw" style="--d:0ms">
+        <div class="pCardMeta"><span class="badge bd">Completed</span><span class="pYr">2025</span></div>
+        <div class="pName">Therapy AI</div>
+        <div class="pCase">
+          <div class="pCaseRow"><span class="pCaseKey">Problem</span><span class="pCaseVal">Clinicians need AI triage without cloud or internet dependency</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Approach</span><span class="pCaseVal">Local LLM inference via Ollama with React dashboard + Flask API</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Stack</span><span class="pCaseVal"><strong>Ollama · React · Flask · Python</strong></span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Result</span><span class="pCaseVal">Fully offline — symptom + medical image analysis</span></div>
         </div>
-        <div class="pCard sr" data-cat="sw" style="--d:40ms">
-          <div class="pCardMeta"><span class="badge bd">Completed</span><span class="pYr">2024</span></div>
-          <div class="pName">Online Voting System</div>
-          <div class="pDesc">Secure terminal-based application with encrypted voter authentication, candidate management, and tamper-resistant vote counting built in C.</div>
-          <div class="pTags"><span class="chip">C Language</span><span class="chip">Security Logic</span><span class="chip">File I/O</span></div>
-          <a href="https://github.com/rithvikreddy1408/Online_Voting_System" target="_blank" rel="noopener" class="pLink">View on GitHub <i class="fas fa-arrow-right"></i></a>
+        <button class="archToggle" onclick="toggleArch(this)"><i class="fas fa-sitemap"></i> Architecture</button>
+        <div class="archDiag">
+          <div class="archRow"><span class="archNode">React UI</span><span class="archArrow">→</span><span class="archNode">Flask API</span><span class="archArrow">→</span><span class="archNode">Ollama LLM</span></div>
+          <div class="archRow" style="padding-left:5.5rem"><span class="archArrow">↓</span></div>
+          <div class="archRow" style="padding-left:4.5rem"><span class="archNode">Medical Image Analyzer</span><span class="archArrow">→</span><span class="archNode">Local DB</span></div>
         </div>
-        <div class="pCard sr" data-cat="sw" style="--d:80ms">
-          <div class="pCardMeta"><span class="badge bd">Completed</span><span class="pYr">2025</span></div>
-          <div class="pName">Weather App</div>
-          <div class="pDesc">Desktop weather app built with Java Swing, pulling real-time meteorological data through secured REST API endpoints with a clean native GUI.</div>
-          <div class="pTags"><span class="chip">Java</span><span class="chip">Swing GUI</span><span class="chip">REST APIs</span></div>
-          <a href="https://github.com/rithvikreddy1408/Weather-App" target="_blank" rel="noopener" class="pLink">View on GitHub <i class="fas fa-arrow-right"></i></a>
+        <a href="https://github.com/rithvikreddy1408/Therapy-AI" target="_blank" rel="noopener" class="pLink">View on GitHub <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="pCard sr" data-cat="sw" style="--d:40ms">
+        <div class="pCardMeta"><span class="badge bd">Completed</span><span class="pYr">2024</span></div>
+        <div class="pName">Online Voting System</div>
+        <div class="pCase">
+          <div class="pCaseRow"><span class="pCaseKey">Problem</span><span class="pCaseVal">Paper-based voting is slow, error-prone, and tamper-vulnerable</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Approach</span><span class="pCaseVal">Terminal app with encrypted file-based auth and audit trail in C</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Stack</span><span class="pCaseVal"><strong>C · File I/O · Security Logic</strong></span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Result</span><span class="pCaseVal">Tamper-resistant counting with encrypted voter authentication</span></div>
         </div>
-        <div class="pCard sr" data-cat="sw" style="--d:40ms">
-          <div class="pCardMeta"><span class="badge bd">Completed</span><span class="pYr">2024</span></div>
-          <div class="pName">Customer Billing System</div>
-          <div class="pDesc">Automated billing utility in C for rapid item scanning, digital invoice generation, and local customer record management with file persistence.</div>
-          <div class="pTags"><span class="chip">C Language</span><span class="chip">File Handling</span><span class="chip">Automation</span></div>
-          <a href="https://github.com/rithvikreddy1408" target="_blank" rel="noopener" class="pLink">View on GitHub <i class="fas fa-arrow-right"></i></a>
+        <a href="https://github.com/rithvikreddy1408/Online_Voting_System" target="_blank" rel="noopener" class="pLink">View on GitHub <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="pCard sr" data-cat="sw" style="--d:80ms">
+        <div class="pCardMeta"><span class="badge bd">Completed</span><span class="pYr">2025</span></div>
+        <div class="pName">Weather App</div>
+        <div class="pCase">
+          <div class="pCaseRow"><span class="pCaseKey">Problem</span><span class="pCaseVal">Need a native desktop weather tool with clean local interface</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Approach</span><span class="pCaseVal">Java Swing GUI pulling real-time data via secured REST endpoints</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Stack</span><span class="pCaseVal"><strong>Java · Swing · REST APIs</strong></span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Result</span><span class="pCaseVal">Real-time weather display with native OS-level GUI</span></div>
         </div>
-        <div class="pCard sr" data-cat="sw" style="--d:80ms">
-          <div class="pCardMeta"><span class="badge bw">In Progress</span><span class="pYr">2026</span></div>
-          <div class="pName">Data Migration Tool</div>
-          <div class="pDesc">Python ETL pipeline for safe cross-database transfers with deep validation, rollback support, and automated recovery built for production reliability.</div>
-          <div class="pTags"><span class="chip">Python</span><span class="chip">ETL</span><span class="chip">SQL</span></div>
-          <a href="https://github.com/rithvikreddy1408" target="_blank" rel="noopener" class="pLink">In Development <i class="fas fa-arrow-right"></i></a>
+        <a href="https://github.com/rithvikreddy1408/Weather-App" target="_blank" rel="noopener" class="pLink">View on GitHub <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="pCard sr" data-cat="sw" style="--d:40ms">
+        <div class="pCardMeta"><span class="badge bd">Completed</span><span class="pYr">2024</span></div>
+        <div class="pName">Customer Billing System</div>
+        <div class="pCase">
+          <div class="pCaseRow"><span class="pCaseKey">Problem</span><span class="pCaseVal">Manual billing creates errors and slows customer service</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Approach</span><span class="pCaseVal">C utility for item scanning, auto invoice generation, file persistence</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Stack</span><span class="pCaseVal"><strong>C · File Handling · Automation</strong></span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Result</span><span class="pCaseVal">Fast invoice generation with local customer record management</span></div>
         </div>
-        <div class="pCard sr" data-cat="hw" style="--d:0ms">
-          <div class="pCardMeta"><span class="badge bd">Completed</span><span class="pYr">2025</span></div>
-          <div class="pName">Smart Home Automation</div>
-          <div class="pDesc">ESP32 ecosystem controlling physical appliances via Firebase-linked dashboards — relay switching, real-time state sync, and remote override support.</div>
-          <div class="pTags"><span class="chip">ESP32</span><span class="chip">Firebase</span><span class="chip">Relays</span></div>
-          <a href="https://github.com/TPULIGILLA-YOTZERON/HUB-AUTOMATION-ESP" target="_blank" rel="noopener" class="pLink">View on GitHub <i class="fas fa-arrow-right"></i></a>
+        <a href="https://github.com/rithvikreddy1408" target="_blank" rel="noopener" class="pLink">View on GitHub <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="pCard sr" data-cat="sw" style="--d:80ms">
+        <div class="pCardMeta"><span class="badge bw">In Progress</span><span class="pYr">2026</span></div>
+        <div class="pName">Data Migration Tool</div>
+        <div class="pCase">
+          <div class="pCaseRow"><span class="pCaseKey">Problem</span><span class="pCaseVal">Cross-database transfers fail silently without validation or rollback</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Approach</span><span class="pCaseVal">Python ETL pipeline with deep validation and auto-recovery</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Stack</span><span class="pCaseVal"><strong>Python · ETL · SQL</strong></span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Result</span><span class="pCaseVal">Production-grade reliability — in active development</span></div>
         </div>
-        <div class="pCard sr" data-cat="hw" style="--d:40ms">
-          <div class="pCardMeta"><span class="badge bw">In Development</span><span class="pYr">2025–26</span></div>
-          <div class="pName">Smart Perfume Vending</div>
-          <div class="pDesc">IoT dispenser using Raspberry Pi triggered by proximity sensors, controlled via Firebase with usage analytics and restocking alerts.</div>
-          <div class="pTags"><span class="chip">Raspberry Pi</span><span class="chip">Firebase</span><span class="chip">Sensors</span></div>
-          <span class="pLink off" style="color:var(--t3)">In Progress <i class="fas fa-tools"></i></span>
+        <span class="pLink off" style="color:var(--t3)">In Development <i class="fas fa-tools"></i></span>
+      </div>
+
+      <div class="pCard sr" data-cat="hw" style="--d:0ms">
+        <div class="pCardMeta"><span class="badge bd">Completed</span><span class="pYr">2025</span></div>
+        <div class="pName">Smart Home Automation</div>
+        <div class="pCase">
+          <div class="pCaseRow"><span class="pCaseKey">Problem</span><span class="pCaseVal">No unified remote control for multiple home appliances</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Approach</span><span class="pCaseVal">ESP32 relay controller with Firebase-linked real-time dashboard</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Stack</span><span class="pCaseVal"><strong>ESP32 · Firebase · Relays</strong></span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Result</span><span class="pCaseVal">Real-time remote control with state sync and override support</span></div>
         </div>
-        <div class="pCard sr" data-cat="hw" style="--d:80ms">
-          <div class="pCardMeta"><span class="badge bw">In Progress</span><span class="pYr">2026</span></div>
-          <div class="pName">Bionic Arm</div>
-          <div class="pDesc">Assistive robotics prototype with lightweight build, servo-driven motion, and sensor-driven adaptive grip for real-world accessibility use.</div>
-          <div class="pTags"><span class="chip">Servo Control</span><span class="chip">Sensors</span><span class="chip">Assistive Tech</span></div>
-          <span class="pLink off" style="color:var(--t3)">In Progress <i class="fas fa-tools"></i></span>
+        <button class="archToggle" onclick="toggleArch(this)"><i class="fas fa-sitemap"></i> Architecture</button>
+        <div class="archDiag">
+          <div class="archRow"><span class="archNode">Mobile App</span><span class="archArrow">→</span><span class="archNode">Firebase RTDB</span><span class="archArrow">→</span><span class="archNode">ESP32</span></div>
+          <div class="archRow" style="padding-left:13rem"><span class="archArrow">↓</span></div>
+          <div class="archRow" style="padding-left:11rem"><span class="archNode">Relay Bank</span><span class="archArrow">→</span><span class="archNode">Appliances</span></div>
         </div>
-        <div class="pCard sr" data-cat="hw" style="--d:40ms">
-          <div class="pCardMeta"><span class="badge bi">Concept</span><span class="pYr">—</span></div>
-          <div class="pName">Smart Sleep Mask</div>
-          <div class="pDesc">Health-tech wearable using low-frequency signals to reduce physiological stress markers and improve sleep quality through passive intervention.</div>
-          <div class="pTags"><span class="chip">HealthTech</span><span class="chip">Wearable</span><span class="chip">Low-Freq</span></div>
-          <span class="pLink off" style="color:var(--t3)">Research Phase <i class="fas fa-lock"></i></span>
+        <a href="https://github.com/TPULIGILLA-YOTZERON/HUB-AUTOMATION-ESP" target="_blank" rel="noopener" class="pLink">View on GitHub <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="pCard sr" data-cat="hw" style="--d:40ms">
+        <div class="pCardMeta"><span class="badge bw">In Development</span><span class="pYr">2025–26</span></div>
+        <div class="pName">Smart Perfume Vending</div>
+        <div class="pCase">
+          <div class="pCaseRow"><span class="pCaseKey">Problem</span><span class="pCaseVal">Retail dispensers lack usage tracking and remote management</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Approach</span><span class="pCaseVal">Pi + proximity sensors + Firebase with analytics and restocking alerts</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Stack</span><span class="pCaseVal"><strong>Raspberry Pi · Firebase · Sensors</strong></span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Result</span><span class="pCaseVal">IoT dispenser with usage analytics — in development</span></div>
         </div>
-        <div class="pCard sr" data-cat="hw" style="--d:80ms">
-          <div class="pCardMeta"><span class="badge bi">Concept</span><span class="pYr">—</span></div>
-          <div class="pName">Smart Refrigerator</div>
-          <div class="pDesc">IoT appliance concept using computer vision and weight sensors to track inventory, monitor freshness, and auto-generate restocking lists.</div>
-          <div class="pTags"><span class="chip">Computer Vision</span><span class="chip">IoT</span><span class="chip">Weight Sensors</span></div>
-          <span class="pLink off" style="color:var(--t3)">Research Phase <i class="fas fa-lock"></i></span>
+        <button class="archToggle" onclick="toggleArch(this)"><i class="fas fa-sitemap"></i> Architecture</button>
+        <div class="archDiag">
+          <div class="archRow"><span class="archNode">Proximity Sensors</span><span class="archArrow">→</span><span class="archNode">Pi Controller</span><span class="archArrow">→</span><span class="archNode">Dispenser</span></div>
+          <div class="archRow" style="padding-left:7.5rem"><span class="archArrow">↓</span></div>
+          <div class="archRow" style="padding-left:6rem"><span class="archNode">Firebase</span><span class="archArrow">→</span><span class="archNode">Analytics Dashboard</span></div>
         </div>
+        <span class="pLink off" style="color:var(--t3)">In Progress <i class="fas fa-tools"></i></span>
+      </div>
+
+      <div class="pCard sr" data-cat="hw" style="--d:80ms">
+        <div class="pCardMeta"><span class="badge bw">In Progress</span><span class="pYr">2026</span></div>
+        <div class="pName">Bionic Arm</div>
+        <div class="pCase">
+          <div class="pCaseRow"><span class="pCaseKey">Problem</span><span class="pCaseVal">Assistive prosthetics are costly and inaccessible</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Approach</span><span class="pCaseVal">Lightweight servo-driven grip with sensor-based adaptive control</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Stack</span><span class="pCaseVal"><strong>Servo Control · Sensors · Assistive Tech</strong></span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Result</span><span class="pCaseVal">Adaptive grip prototype focused on accessibility</span></div>
+        </div>
+        <span class="pLink off" style="color:var(--t3)">In Progress <i class="fas fa-tools"></i></span>
+      </div>
+
+      <div class="pCard sr" data-cat="hw" style="--d:40ms">
+        <div class="pCardMeta"><span class="badge bi">Concept</span><span class="pYr">—</span></div>
+        <div class="pName">Smart Sleep Mask</div>
+        <div class="pCase">
+          <div class="pCaseRow"><span class="pCaseKey">Problem</span><span class="pCaseVal">Stress and sleep disruption with no passive wearable intervention</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Approach</span><span class="pCaseVal">Wearable using low-frequency signals to reduce physiological stress</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Stack</span><span class="pCaseVal"><strong>HealthTech · Wearable · Low-Freq</strong></span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Result</span><span class="pCaseVal">Research phase — literature review ongoing</span></div>
+        </div>
+        <span class="pLink off" style="color:var(--t3)">Research Phase <i class="fas fa-lock"></i></span>
+      </div>
+
+      <div class="pCard sr" data-cat="hw" style="--d:80ms">
+        <div class="pCardMeta"><span class="badge bi">Concept</span><span class="pYr">—</span></div>
+        <div class="pName">Smart Refrigerator</div>
+        <div class="pCase">
+          <div class="pCaseRow"><span class="pCaseKey">Problem</span><span class="pCaseVal">Food waste from poor inventory visibility and forgotten expiry</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Approach</span><span class="pCaseVal">CV + weight sensors for real-time inventory and freshness tracking</span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Stack</span><span class="pCaseVal"><strong>Computer Vision · IoT · Weight Sensors</strong></span></div>
+          <div class="pCaseRow"><span class="pCaseKey">Result</span><span class="pCaseVal">Research phase — auto-restocking concept</span></div>
+        </div>
+        <span class="pLink off" style="color:var(--t3)">Research Phase <i class="fas fa-lock"></i></span>
+      </div>
+
+    </div></div>
+  </div>
+</div>
+
+<!-- ══ PANEL: EXPERIENCE ══ -->
+<div class="dPanel" id="panel-experience" role="dialog" aria-label="Experience">
+  <div class="pProgress"></div>
+  <div class="dPanelInner">
+    <div class="pnHdr">
+      <div class="pnHdrL"><span class="pnNum">03</span><h2 class="pnTitle">Experience</h2></div>
+      <button class="pnClose" onclick="closePanel()">ESC</button>
+    </div>
+    <div class="tl">
+      <div class="ti sr" style="--d:0ms">
+        <div class="tiHead"><div class="tiR">Product Development Intern</div><div class="tiP">2025 — Present</div></div>
+        <div class="tiO">YOTZERON</div>
+        <div class="tiD">Contributing to full product lifecycles — bridging hardware functionality with software interfaces. Shipping working physical prototypes from ideation through deployment.</div>
+        <div class="tiImpact">End-to-end ownership of IoT product builds, from schematic to deployed firmware.</div>
+      </div>
+      <div class="ti sr" style="--d:80ms">
+        <div class="tiHead"><div class="tiR">Student Mentor & Core Member</div><div class="tiP">2025 — Present</div></div>
+        <div class="tiO">Robotics Hub, SIET</div>
+        <div class="tiD">Mentoring junior students in embedded systems and hardware fabrication while collaborating on advanced IoT architectures and robotics research projects.</div>
+        <div class="tiImpact">Teaching embedded concepts to 20+ students across two semesters.</div>
+      </div>
+      <div class="ti sr" style="--d:160ms">
+        <div class="tiHead"><div class="tiR">Team Lead — 2nd Place</div><div class="tiP">2025</div></div>
+        <div class="tiO">AI Hackfest</div>
+        <div class="tiD">Led a cross-functional team to second place by engineering an AI-integrated hardware prototype under strict time constraints, managing both technical execution and team coordination.</div>
+        <div class="tiImpact">Delivered a working AI + hardware prototype in under 24 hours.</div>
+      </div>
+      <div class="ti sr" style="--d:240ms">
+        <div class="tiHead"><div class="tiR">Organizer</div><div class="tiP">2025</div></div>
+        <div class="tiO">AI Hackfest, SIET</div>
+        <div class="tiD">Coordinated logistics, participant onboarding, and technical operations for a campus-wide AI hackathon — end-to-end ownership from planning through post-event wrap-up.</div>
+        <div class="tiImpact">Managed 100+ participant event from inception to completion.</div>
+      </div>
+      <div class="ti sr" style="--d:320ms">
+        <div class="tiHead"><div class="tiR">Attendee & Delegate</div><div class="tiP">2025</div></div>
+        <div class="tiO">AISYWLC — IEEE Gujarat Section</div>
+        <div class="tiD">Participated in IEEE congress workshops and industry networking sessions, engaging with emerging technology tracks and senior practitioners across the field.</div>
+        <div class="tiImpact">Networked with IEEE professionals and engaged with cutting-edge research tracks.</div>
+      </div>
+    </div>
+    <div class="certStrip sr" style="--d:400ms">
+      <div class="certLabel">Recognitions & Events</div>
+      <div class="certList">
+        <div class="certItem"><i class="fas fa-trophy"></i>AI Hackfest 2025 — 2nd Place</div>
+        <div class="certItem"><i class="fas fa-users"></i>IEEE AISYWLC 2025 — Delegate</div>
+        <div class="certItem"><i class="fas fa-robot"></i>Robotics Hub — Core Member</div>
+        <div class="certItem"><i class="fas fa-microchip"></i>IoT Product Intern — YOTZERON</div>
+        <div class="certItem"><i class="fas fa-chalkboard-teacher"></i>Embedded Systems Mentor</div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══ PANEL: EXPERIENCE ════════════════════════════════════ -->
-<div class="dPanel" id="panel-experience" role="dialog" aria-label="Experience">
-  <div class="dPanelInner">
-    <div class="pnHdr">
-      <div class="pnHdrL"><span class="pnNum">03</span><h2 class="pnTitle">Experience</h2></div>
-      <button class="pnClose" onclick="closePanel()">× ESC</button>
-    </div>
-    <div class="tl">
-      <div class="ti sr" style="--d:0ms"><div class="tiP">2025 — Present</div><div class="tiR">Product Development Intern</div><div class="tiO">YOTZERON</div><div class="tiD">Contributing to full product lifecycles — bridging hardware functionality with software interfaces. Shipping working physical prototypes from ideation through deployment.</div></div>
-      <div class="ti sr" style="--d:80ms"><div class="tiP">2025 — Present</div><div class="tiR">Student Mentor & Core Member</div><div class="tiO">Robotics Hub, SIET</div><div class="tiD">Mentoring junior students in embedded systems and hardware fabrication while collaborating on advanced IoT architectures and robotics research projects.</div></div>
-      <div class="ti sr" style="--d:160ms"><div class="tiP">2025</div><div class="tiR">Team Lead — 2nd Place</div><div class="tiO">AI Hackfest</div><div class="tiD">Led a cross-functional team to second place by engineering an AI-integrated hardware prototype under strict time constraints, managing both technical execution and team coordination.</div></div>
-      <div class="ti sr" style="--d:240ms"><div class="tiP">2025</div><div class="tiR">Organizer</div><div class="tiO">AI Hackfest, SIET</div><div class="tiD">Coordinated logistics, participant onboarding, and technical operations for a campus-wide AI hackathon — end-to-end ownership from planning through post-event wrap-up.</div></div>
-      <div class="ti sr" style="--d:320ms"><div class="tiP">2025</div><div class="tiR">Attendee & Delegate</div><div class="tiO">AISYWLC — IEEE Gujarat Section</div><div class="tiD">Participated in IEEE congress workshops and industry networking sessions, engaging with emerging technology tracks and senior practitioners across the field.</div></div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ PANEL: CONTACT ══════════════════════════════════════ -->
+<!-- ══ PANEL: CONTACT ══ -->
 <div class="dPanel" id="panel-contact" role="dialog" aria-label="Contact">
+  <div class="pProgress"></div>
   <div class="dPanelInner">
     <div class="pnHdr">
       <div class="pnHdrL"><span class="pnNum">04</span><h2 class="pnTitle">Contact</h2></div>
-      <button class="pnClose" onclick="closePanel()">× ESC</button>
+      <button class="pnClose" onclick="closePanel()">ESC</button>
     </div>
     <div class="cGrid">
       <div>
-        <p class="cLede srL">Open to internships, product roles, and engineering collaborations. I respond within 24 hours — no boilerplate, just straight to the point.</p>
+        <p class="cLede srL">Open to internships, product roles, and engineering collaborations. I respond within 24 hours — no boilerplate, straight to the point.</p>
         <div class="cLinks srL" style="--d:80ms">
           <a class="cl" href="mailto:rithvikreddy1408@gmail.com"><i class="fas fa-envelope"></i>rithvikreddy1408@gmail.com</a>
           <a class="cl" href="https://github.com/rithvikreddy1408" target="_blank" rel="noopener"><i class="fab fa-github"></i>github.com/rithvikreddy1408</a>
           <a class="cl" href="https://www.linkedin.com/in/rithvik-reddy-737674307/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>linkedin.com/in/rithvik-reddy</a>
+          <a class="cl" href="https://drive.google.com/file/d/your-resume-id/view" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i>Resume / CV</a>
+        </div>
+        <div class="miniTerm srL" style="--d:160ms">
+          <div class="miniTermHdr">
+            <span class="mtDot"></span><span class="mtDot"></span><span class="mtDot"></span>
+            <span class="miniTermTitle">terminal · rithvik@portfolio</span>
+          </div>
+          <div class="miniTermOut" id="mtOut">
+            <div class="mtLine ok">Welcome! Type <strong>help</strong> for commands.</div>
+          </div>
+          <div class="miniTermIn">
+            <span>$&gt;</span>
+            <input type="text" id="mtInput" placeholder="help" autocomplete="off" spellcheck="false" aria-label="Terminal input">
+          </div>
         </div>
       </div>
       <form class="cf sr" style="--d:60ms" action="mailto:rithvikreddy1408@gmail.com" method="post" enctype="text/plain">
@@ -521,11 +920,25 @@ header{
   </div>
 </div>
 
-<!-- MOBILE DRAWER -->
+<!-- ══ PANEL: LENS ══ -->
+<div class="dPanel dPanelLens" id="panel-lens" role="dialog" aria-label="Through My Lens">
+  <div class="lensWrap" id="lensWrap">
+    <div id="lensTrail" aria-hidden="true"></div>
+    <div class="lensGrid" aria-hidden="true"></div>
+    <div class="lensCenter" id="lensCenter">
+      <p class="lensEye">◎</p>
+      <h2 class="lensTitle">Through My Lens</h2>
+      <p class="lensSub">Move your cursor to explore</p>
+    </div>
+    <button class="pnClose lensClose" onclick="closePanel()">× ESC</button>
+  </div>
+</div>
+
+<!-- MOBILE NAV -->
 <div class="mOvl" id="mOvl"></div>
 <nav class="mNav" id="mNav" aria-label="Mobile navigation">
   <div class="mNavH">
-    <div class="logo" style="font-size:.88rem">RR</div>
+    <div class="logo" style="font-size:.85rem">RR</div>
     <button class="iBtn" id="mClose" aria-label="Close"><i class="fas fa-times"></i></button>
   </div>
   <div class="mNavL">
@@ -533,6 +946,7 @@ header{
     <button onclick="cn();openPanel('work')"><em>02</em>Work</button>
     <button onclick="cn();openPanel('experience')"><em>03</em>Experience</button>
     <button onclick="cn();openPanel('contact')"><em>04</em>Contact</button>
+    <button onclick="cn();openPanel('lens')"><em>05</em>My Lens</button>
   </div>
   <div class="mNavF">
     <div class="mNavS">
@@ -544,30 +958,22 @@ header{
   </div>
 </nav>
 
-<!-- ══ HERO ══════════════════════════════════════════════════ -->
+<!-- ══ HERO ══ -->
 <section id="home">
+  <canvas id="threeCanvas"></canvas>
   <div class="hContent" id="hContent">
 
-    <div class="hLine">
-      <div class="hLi">
-        <div class="hMeta">
-          <div class="hPulse"></div>
-          Hyderabad, India &nbsp;·&nbsp; Open to Work
-        </div>
-      </div>
+    <div class="hMeta hFade" style="transition-delay:.05s">
+      <span class="hDot"></span>Hyderabad, India · Open to Work
     </div>
 
-    <h1 class="hName" aria-label="Rithvik Reddy">
-      <div class="hLine">
-        <div class="hLi"><span class="hN1">RITHVIK</span></div>
-      </div>
-      <div class="hLine">
-        <div class="hLi"><span class="hN2">REDDY<span class="aDot">.</span></span></div>
-      </div>
+    <h1 class="hName hFade" style="transition-delay:.12s" aria-label="Rithvik Reddy">
+      <span class="hN1">RITHVIK</span>
+      <span class="hN2">REDDY<span class="aDot">.</span></span>
     </h1>
 
     <div class="hRoleRow hFade d1">
-      <span class="typed" id="typed"></span><span class="caret"></span>
+      <em>//</em>Building <span class="typed" id="typed"></span><span class="caret"></span>
     </div>
 
     <p class="hDesc hFade d2">
@@ -575,39 +981,46 @@ header{
     </p>
 
     <div class="hActions hFade d3">
-      <button class="btn btnP" onclick="openPanel('work')">View Work <i class="fas fa-arrow-right"></i></button>
-      <button class="btn btnO" onclick="openPanel('contact')">Contact</button>
+      <button class="btn btnP magnet" onclick="openPanel('work')">View Work <i class="fas fa-arrow-right"></i></button>
+      <button class="btn btnO magnet" onclick="openPanel('contact')">Get in Touch</button>
     </div>
 
-    <div class="hNav hFade d4">
-      <button class="hNavPill" onclick="openPanel('about')"><i class="fas fa-user"></i> About</button>
-      <button class="hNavPill" onclick="openPanel('experience')"><i class="fas fa-briefcase"></i> Experience</button>
-      <button class="hNavPill" onclick="openPanel('contact')"><i class="fas fa-envelope"></i> Contact</button>
+    <div class="hProof hFade d4">
+      <a href="https://github.com/rithvikreddy1408" target="_blank" rel="noopener" class="hProofLink"><i class="fab fa-github"></i>GitHub</a>
+      <span class="hProofDiv">·</span>
+      <a href="https://www.linkedin.com/in/rithvik-reddy-737674307/" target="_blank" rel="noopener" class="hProofLink"><i class="fab fa-linkedin"></i>LinkedIn</a>
+      <span class="hProofDiv">·</span>
+      <span class="hProofLink"><i class="fas fa-graduation-cap"></i>SIET, Hyderabad</span>
+      <span class="hProofDiv">·</span>
+      <a href="https://drive.google.com/file/d/your-resume-id/view" target="_blank" rel="noopener" class="hProofLink" style="color:var(--acc)"><i class="fas fa-file-lines"></i>Resume</a>
     </div>
 
   </div>
+
+  <div class="sysStrip" aria-hidden="true">
+    <div class="sysScroll" id="sysScroll"></div>
+  </div>
 </section>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r158/three.min.js"></script>
 <script>
-/* ── LOADER ────────────────────────────────────────────────── */
+/* ── LOADER (terminal boot) ── */
 (function(){
-  var name='RITHVIK REDDY';
-  var el=document.getElementById('ldName');
-  name.split('').forEach(function(c,i){
-    var s=document.createElement('span');
-    s.textContent=c===' '?' ':c;
-    s.style.transitionDelay=(i*42)+'ms';
-    el.appendChild(s);
-  });
-  setTimeout(function(){el.querySelectorAll('span').forEach(function(s){s.classList.add('vis')})},80);
-  var dur=name.length*42+520;
-  setTimeout(function(){
+  var lines=['tl0','tl1','tl2','tl3','tl4','tl5'];
+  var done=false;
+  function finish(){
+    if(done)return;done=true;
     document.getElementById('ld').classList.add('out');
     document.getElementById('hContent').classList.add('ready');
-  },dur);
+  }
+  lines.forEach(function(id,i){
+    setTimeout(function(){var el=document.getElementById(id);if(el)el.classList.add('vis')},i*380+120);
+  });
+  setTimeout(finish,lines.length*380+700);
+  var skip=document.getElementById('ldSkip');if(skip)skip.addEventListener('click',finish);
 })();
 
-/* ── CURSOR ────────────────────────────────────────────────── */
+/* ── CURSOR ── */
 (function(){
   if(!window.matchMedia('(hover:hover)').matches)return;
   var cur=document.getElementById('cur'),ring=document.getElementById('curR'),mx=0,my=0,rx=0,ry=0;
@@ -619,7 +1032,7 @@ header{
   });
 })();
 
-/* ── THEME ─────────────────────────────────────────────────── */
+/* ── THEME ── */
 function getTheme(){return document.documentElement.getAttribute('data-theme')}
 function setIcons(t){var cls=t==='light'?'fa-moon':'fa-sun';['themeIco','mThemeIco'].forEach(function(id){var e=document.getElementById(id);if(e)e.className='fas '+cls})}
 function toggleTheme(){
@@ -633,8 +1046,27 @@ function toggleTheme(){
 setIcons(getTheme());
 document.getElementById('themeBtn').addEventListener('click',toggleTheme);
 
-/* ── PANEL SYSTEM ──────────────────────────────────────────── */
+/* ── PANEL SYSTEM ── */
 var activePanel=null,counted=new Set();
+function easeOutBack(t){var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)}
+function animateCount(el,target,suffix,duration){
+  var start=performance.now();duration=duration||1200;
+  (function step(now){
+    var t=Math.min((now-start)/duration,1);
+    var val=Math.max(0,Math.floor(easeOutBack(t)*target));
+    el.textContent=val+suffix;
+    if(t<1)requestAnimationFrame(step);else el.textContent=target+suffix;
+  })(performance.now());
+}
+var _scrChars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#%';
+function _scrambleTitle(el){
+  if(!el)return;
+  var final=el.textContent,frames=Math.ceil(500/16),frame=0;
+  var iv=setInterval(function(){
+    el.textContent=final.split('').map(function(c,i){return frame/frames>i/final.length?c:_scrChars[Math.floor(Math.random()*_scrChars.length)]}).join('');
+    if(frame++>=frames){el.textContent=final;clearInterval(iv)}
+  },16);
+}
 function openPanel(id){
   if(activePanel===id){closePanel();return}
   if(activePanel)_hide(activePanel);
@@ -644,13 +1076,32 @@ function openPanel(id){
   document.getElementById('dBdrop').classList.add('open');
   document.querySelectorAll('.dBtn').forEach(function(b){b.classList.toggle('act',b.dataset.panel===id)});
   panel.scrollTop=0;
-  var revs=panel.querySelectorAll('.sr,.srL,.srR');
-  revs.forEach(function(el,i){setTimeout(function(){el.classList.add('v')},50+i*45)});
+  setTimeout(function(){_scrambleTitle(panel.querySelector('.pnTitle'))},80);
+  var bar=panel.querySelector('.pProgress');
+  if(bar)bar.style.width='0%';
+  var revs=Array.from(panel.querySelectorAll('.sr,.srL,.srR,.ar'));
+  var unshown=revs.filter(function(el){return !el.classList.contains('v')});
+  if(!unshown.length)return;
+  function revealBatch(els){
+    els.slice().sort(function(a,b){return a.getBoundingClientRect().top-b.getBoundingClientRect().top}).forEach(function(el,i){setTimeout(function(){el.classList.add('v')},i*55)});
+  }
+  if('IntersectionObserver' in window){
+    var _done=false;
+    var io=new IntersectionObserver(function(entries){
+      var vis=entries.filter(function(e){return e.isIntersecting});
+      if(!vis.length)return;
+      revealBatch(vis.map(function(e){io.unobserve(e.target);return e.target}));
+    },{threshold:0.08});
+    setTimeout(function(){unshown.forEach(function(el){io.observe(el)})},100);
+    setTimeout(function(){
+      if(_done)return;_done=true;io.disconnect();
+      unshown.forEach(function(el,i){if(!el.classList.contains('v'))setTimeout(function(){el.classList.add('v')},i*40)});
+    },620);
+  } else {revealBatch(unshown)}
   if(!counted.has(id)){
     counted.add(id);
     panel.querySelectorAll('[data-count]').forEach(function(el){
-      var target=parseInt(el.getAttribute('data-count')),suffix=el.getAttribute('data-s')||'',n=0,step=target/60;
-      var iv=setInterval(function(){n+=step;if(n>=target){n=target;clearInterval(iv)}el.textContent=Math.floor(n)+suffix},16);
+      animateCount(el,parseInt(el.getAttribute('data-count')),el.getAttribute('data-s')||'',1200);
     });
   }
   panel.querySelectorAll('.fBtn').forEach(function(btn){
@@ -658,7 +1109,11 @@ function openPanel(id){
       panel.querySelectorAll('.fBtn').forEach(function(b){b.classList.remove('on')});
       btn.classList.add('on');
       var f=btn.getAttribute('data-f');
-      panel.querySelectorAll('.pCard').forEach(function(c){c.classList.toggle('hide',f!=='all'&&c.getAttribute('data-cat')!==f)});
+      panel.querySelectorAll('.pCard').forEach(function(c){
+        var match=f==='all'||c.getAttribute('data-cat')===f;
+        if(!match){c.classList.add('hiding');setTimeout(function(){if(c.classList.contains('hiding'))c.classList.add('hide')},210)}
+        else{c.classList.remove('hide');requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.remove('hiding')})})}
+      });
     };
   });
 }
@@ -675,26 +1130,389 @@ document.getElementById('dBdrop').addEventListener('click',closePanel);
 document.getElementById('logoBtn').addEventListener('click',closePanel);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePanel()});
 
-/* ── MOBILE NAV ────────────────────────────────────────────── */
+/* ── PANEL SCROLL PROGRESS ── */
+document.querySelectorAll('.dPanel').forEach(function(panel){
+  var bar=panel.querySelector('.pProgress');if(!bar)return;
+  panel.addEventListener('scroll',function(){
+    var max=panel.scrollHeight-panel.clientHeight;
+    bar.style.width=(max<=0?100:Math.min(panel.scrollTop/max*100,100))+'%';
+  });
+});
+
+/* ── MOBILE NAV ── */
 var mBtn=document.getElementById('mBtn'),mNav=document.getElementById('mNav'),mOvl=document.getElementById('mOvl'),mClose=document.getElementById('mClose'),navOpen=false;
 function cn(){navOpen=false;mNav.classList.remove('open');mBtn.classList.remove('open');mOvl.classList.remove('open');mBtn.setAttribute('aria-expanded','false');document.body.style.overflow=''}
 function openMN(){navOpen=true;mNav.classList.add('open');mBtn.classList.add('open');mOvl.classList.add('open');mBtn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}
 mBtn.addEventListener('click',function(){navOpen?cn():openMN()});
-mClose.addEventListener('click',cn);
-mOvl.addEventListener('click',cn);
+mClose.addEventListener('click',cn);mOvl.addEventListener('click',cn);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&navOpen)cn()});
 
-/* ── TYPEWRITER ────────────────────────────────────────────── */
+/* ── TYPEWRITER ── */
 (function(){
-  var roles=['IoT systems','AI integrations','embedded firmware','hardware prototypes','intelligent products'],
-      el=document.getElementById('typed'),ri=0,ci=0,del=false;
+  var roles=['IoT systems','AI integrations','embedded firmware','hardware prototypes','intelligent products'];
+  var el=document.getElementById('typed'),ri=0,ci=0,del=false;
   if(!el)return;
   function tick(){
     var w=roles[ri];
     if(!del){el.textContent=w.slice(0,++ci);if(ci===w.length){del=true;setTimeout(tick,1600);return}setTimeout(tick,62+Math.random()*32)}
     else{el.textContent=w.slice(0,--ci);if(ci===0){del=false;ri=(ri+1)%roles.length;setTimeout(tick,340);return}setTimeout(tick,32)}
   }
-  setTimeout(tick,1100);
+  setTimeout(tick,900);
+})();
+
+/* ── LOGO SCRAMBLE ── */
+(function(){
+  var chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#';
+  var logo=document.getElementById('logoBtn');
+  if(!logo)return;
+  logo.addEventListener('mouseenter',function(){
+    var final='RR',frames=Math.ceil(400/16),frame=0;
+    var iv=setInterval(function(){
+      logo.childNodes.forEach(function(n){if(n.nodeType===3)n.nodeValue=final.split('').map(function(c,i){return frame/frames>i/final.length?c:chars[Math.floor(Math.random()*chars.length)]}).join('')});
+      if(frame++>=frames){logo.childNodes.forEach(function(n){if(n.nodeType===3)n.nodeValue=final});clearInterval(iv)}
+    },16);
+  });
+})();
+
+/* ── MAGNETIC BUTTONS ── */
+(function(){
+  if(!window.matchMedia('(hover:hover)').matches)return;
+  document.querySelectorAll('.magnet').forEach(function(btn){
+    btn.addEventListener('mousemove',function(e){
+      var r=btn.getBoundingClientRect();
+      btn.style.transform='translate('+(e.clientX-r.left-r.width/2)*0.18+'px,'+(e.clientY-r.top-r.height/2)*0.18+'px)';
+    });
+    btn.addEventListener('mouseleave',function(){
+      btn.style.transition='transform .5s cubic-bezier(.16,1,.3,1)';
+      btn.style.transform='';
+      setTimeout(function(){btn.style.transition=''},520);
+    });
+  });
+})();
+
+/* ── BUTTON RIPPLE ── */
+(function(){
+  document.querySelectorAll('.btn').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      var r=btn.getBoundingClientRect();
+      var rip=document.createElement('span');
+      rip.style.cssText='position:absolute;width:4px;height:4px;background:rgba(255,255,255,.28);left:'+(e.clientX-r.left)+'px;top:'+(e.clientY-r.top)+'px;transform:translate(-50%,-50%) scale(0);animation:bRipple .55s ease-out forwards;pointer-events:none';
+      btn.appendChild(rip);setTimeout(function(){rip.remove()},580);
+    });
+  });
+})();
+
+/* ── FORM SCAN LINES ── */
+(function(){
+  document.querySelectorAll('.cf input,.cf textarea').forEach(function(input){
+    var scan=document.createElement('span');scan.className='fScan';input.parentNode.appendChild(scan);
+    input.addEventListener('focus',function(){scan.style.left='100%'});
+    input.addEventListener('blur',function(){scan.style.transition='none';scan.style.left='-100%';requestAnimationFrame(function(){scan.style.transition=''})});
+  });
+})();
+
+/* ── THREE.JS PCB SIGNAL PULSE ── */
+(function(){
+  var canvas=document.getElementById('threeCanvas');
+  if(!canvas||typeof THREE==='undefined')return;
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(window.matchMedia('(max-width:700px)').matches)return;
+  var W=canvas.clientWidth,H=canvas.clientHeight;
+  if(W<10)return;
+  var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:false});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.setSize(W,H);
+  var scene=new THREE.Scene();
+  var camera=new THREE.OrthographicCamera(0,W,H,0,0.1,100);
+  camera.position.z=1;
+  var GS=60,COLS=Math.floor(W/GS)+1,ROWS=Math.floor(H/GS)+1;
+  function gx(c){return c*GS}function gy(r){return H-r*GS}
+  var linePos=[];
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS-1;c++)linePos.push(gx(c),gy(r),0,gx(c+1),gy(r),0);
+  for(var c2=0;c2<COLS;c2++)for(var r2=0;r2<ROWS-1;r2++)linePos.push(gx(c2),gy(r2),0,gx(c2),gy(r2+1),0);
+  var lineGeo=new THREE.BufferGeometry();
+  lineGeo.setAttribute('position',new THREE.Float32BufferAttribute(linePos,3));
+  function getTraceColor(){return getTheme()==='light'?0xC4C4BF:0x242424}
+  var lineMat=new THREE.LineBasicMaterial({color:getTraceColor(),transparent:true,opacity:.7});
+  scene.add(new THREE.LineSegments(lineGeo,lineMat));
+  var NP=10,TR=5,TPT=NP*(TR+1);
+  var pPos=new Float32Array(TPT*3),pCol=new Float32Array(TPT*3);
+  var pGeo=new THREE.BufferGeometry();
+  pGeo.setAttribute('position',new THREE.Float32BufferAttribute(pPos,3));
+  pGeo.setAttribute('color',new THREE.Float32BufferAttribute(pCol,3));
+  var pMat=new THREE.PointsMaterial({size:5,vertexColors:true,sizeAttenuation:false});
+  scene.add(new THREE.Points(pGeo,pMat));
+  var OPP=[1,0,3,2],AR=249/255,AG=115/255,AB=22/255,TF=[1,.5,.22,.08,.03];
+  function mkPulse(){var c=Math.floor(Math.random()*COLS),r=Math.floor(Math.random()*ROWS),d=Math.floor(Math.random()*4);return{c:c,r:r,tc:c,tr:r,dir:d,prog:0,speed:.9+Math.random()*.6,trail:[]}}
+  var pulses=[];for(var i=0;i<NP;i++)pulses.push(mkPulse());
+  function stepPulse(p,dt){
+    p.prog+=p.speed*dt;
+    if(p.prog>=1){
+      p.prog-=1;p.c=p.tc;p.r=p.tr;
+      p.trail.unshift({x:gx(p.c),y:gy(p.r)});
+      if(p.trail.length>TR)p.trail.length=TR;
+      var dirs=[0,1,2,3].filter(function(d){return d!==OPP[p.dir]});
+      p.dir=dirs[Math.floor(Math.random()*dirs.length)];
+      var nc=p.c,nr=p.r;
+      if(p.dir===0)nc=Math.min(COLS-1,p.c+1);else if(p.dir===1)nc=Math.max(0,p.c-1);else if(p.dir===2)nr=Math.max(0,p.r-1);else nr=Math.min(ROWS-1,p.r+1);
+      if(nc===p.c&&nr===p.r){p.dir=OPP[p.dir];nc=p.c;nr=p.r;if(p.dir===0)nc=Math.min(COLS-1,p.c+1);else if(p.dir===1)nc=Math.max(0,p.c-1);else if(p.dir===2)nr=Math.max(0,p.r-1);else nr=Math.min(ROWS-1,p.r+1)}
+      p.tc=nc;p.tr=nr;
+    }
+  }
+  var prevT=performance.now();
+  function animate(now){
+    requestAnimationFrame(animate);
+    var dt=Math.min((now-prevT)/1000,.05);prevT=now;
+    pulses.forEach(function(p,pi){
+      stepPulse(p,dt);
+      var lx=gx(p.c)+(gx(p.tc)-gx(p.c))*p.prog,ly=gy(p.r)+(gy(p.tr)-gy(p.r))*p.prog,base=pi*(TR+1);
+      pPos[base*3]=lx;pPos[base*3+1]=ly;pPos[base*3+2]=0;
+      pCol[base*3]=AR;pCol[base*3+1]=AG;pCol[base*3+2]=AB;
+      for(var t=0;t<TR;t++){
+        var idx=base+1+t,f=TF[t]||.01;
+        if(p.trail[t]){pPos[idx*3]=p.trail[t].x;pPos[idx*3+1]=p.trail[t].y;pPos[idx*3+2]=0}
+        else{pPos[idx*3]=lx;pPos[idx*3+1]=ly;pPos[idx*3+2]=0}
+        pCol[idx*3]=AR*f;pCol[idx*3+1]=AG*f;pCol[idx*3+2]=AB*f;
+      }
+    });
+    pGeo.attributes.position.needsUpdate=true;pGeo.attributes.color.needsUpdate=true;
+    renderer.render(scene,camera);
+  }
+  requestAnimationFrame(animate);
+  new MutationObserver(function(){lineMat.color.set(getTraceColor())}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  window.addEventListener('resize',function(){
+    W=canvas.clientWidth;H=canvas.clientHeight;renderer.setSize(W,H);
+    camera.right=W;camera.top=H;camera.updateProjectionMatrix();
+    COLS=Math.floor(W/GS)+1;ROWS=Math.floor(H/GS)+1;
+  });
+})();
+
+/* ── MOUSE PARALLAX ── */
+(function(){
+  if(!window.matchMedia('(hover:hover)').matches)return;
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var canvas=document.getElementById('threeCanvas');if(!canvas)return;
+  var mx=0.5,my=0.5,cx=0.5,cy=0.5,ready=false;
+  document.addEventListener('mousemove',function(e){mx=e.clientX/window.innerWidth;my=e.clientY/window.innerHeight});
+  var hc=document.getElementById('hContent');
+  if(hc){new MutationObserver(function(muts,obs){muts.forEach(function(m){if(m.target.classList.contains('ready')){ready=true;obs.disconnect()}})}).observe(hc,{attributes:true,attributeFilter:['class']})}
+  (function tick(){requestAnimationFrame(tick);cx+=(mx-cx)*.04;cy+=(my-cy)*.04;if(!ready)return;canvas.style.transform='translateX('+((cx-.5)*-18)+'px) translateY('+((cy-.5)*-10)+'px)'})();
+})();
+
+/* ── THROUGH MY LENS TRAIL ── */
+(function(){
+  var PHOTOS=[],MAX_TRAIL=9,THRESHOLD=62,IW=220,IH=240;
+  var trail=[],imgIdx=0,lastX=-9999,lastY=-9999,zBase=10;
+  var lensWrap=null,lensTrail=null,lensCenter=null,moveHandler=null;
+  var isTouch=!window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function createCard(photo,x,y){
+    var rot=(Math.random()-.5)*7;
+    var w=document.createElement('div');w.className='lCard';
+    w.style.cssText='left:'+(x-IW/2)+'px;top:'+(y-IH/2)+'px;width:'+IW+'px;height:'+IH+'px;z-index:'+(++zBase)+';opacity:0;transform:scale(0) rotate('+(rot+(Math.random()>.5?5:-5))+'deg)';
+    var inner=document.createElement('div');inner.className='lCard-inner';
+    if(photo.src){var img=document.createElement('img');img.src=photo.src;img.loading='lazy';img.alt='';inner.appendChild(img)}
+    else{var ph=document.createElement('div');ph.className='lCard-ph';ph.textContent='◎';inner.appendChild(ph)}
+    var ring=document.createElement('div');ring.className='lCard-ring';inner.appendChild(ring);w.appendChild(inner);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){w.style.transition='transform .48s cubic-bezier(.34,1.56,.64,1),opacity .38s ease';w.style.transform='scale(1) rotate('+rot+'deg)';w.style.opacity='1'})});
+    return w;
+  }
+  function clearOldest(){
+    if(trail.length<=MAX_TRAIL)return;
+    var old=trail.shift();
+    old.style.transition='transform .36s ease-in,opacity .36s ease-in';
+    old.style.transform=old.style.transform.replace(/scale\([^)]+\)/,'scale(1.08)');
+    old.style.opacity='0';setTimeout(function(){if(old.parentNode)old.remove()},380);
+  }
+  function spawn(x,y){var el=createCard(PHOTOS[imgIdx++%PHOTOS.length],x,y);lensTrail.appendChild(el);trail.push(el);clearOldest();lastX=x;lastY=y}
+  function onMove(e){var rect=lensWrap.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;if(x<0||y<0||x>rect.width||y>rect.height)return;if(Math.hypot(x-lastX,y-lastY)>=THRESHOLD)spawn(x,y)}
+  function startTrail(){
+    if(isTouch)return;
+    lensWrap=document.getElementById('lensWrap');lensTrail=document.getElementById('lensTrail');lensCenter=document.getElementById('lensCenter');
+    if(!lensWrap)return;
+    trail=[];imgIdx=0;lastX=-9999;lastY=-9999;zBase=10;
+    if(lensCenter)lensCenter.classList.remove('hidden');
+    moveHandler=onMove;lensWrap.addEventListener('mousemove',moveHandler,{passive:true});
+    fetch('./lens/photos/?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(html){
+      var doc=new DOMParser().parseFromString(html,'text/html');
+      var imgs=[].slice.call(doc.querySelectorAll('a[href]')).map(function(a){return a.getAttribute('href')}).filter(function(h){return /\.(jpe?g|png|webp|avif|gif)$/i.test(h)}).map(function(h){return{src:'./lens/photos/'+h.split('/').pop()}});
+      if(imgs.length)PHOTOS=imgs;
+    }).catch(function(){});
+  }
+  function stopTrail(){
+    if(!lensWrap)return;
+    lensWrap.removeEventListener('mousemove',moveHandler);
+    trail.forEach(function(el){if(el.parentNode)el.remove()});trail=[];
+    if(lensCenter)lensCenter.classList.remove('hidden');
+  }
+  var _origOpen=openPanel;
+  window.openPanel=function(id){
+    if(!!document.querySelector('#panel-lens.open')&&id!=='lens')stopTrail();
+    if(id==='lens')startTrail();
+    _origOpen(id);
+  };
+  var _origClose=window.closePanel;
+  window.closePanel=function(){
+    if(document.querySelector('.dPanel.open[id="panel-lens"]'))stopTrail();
+    _origClose();
+  };
+})();
+
+/* ── STATUS STRIP ── */
+(function(){
+  var wrap=document.getElementById('sysScroll');if(!wrap)return;
+  var startMs=Date.now();
+  var items=[
+    {dot:true,label:'STATUS',val:'ONLINE',ok:true},
+    {dot:false,label:'UPTIME',val:'',id:'uptime'},
+    {dot:true,label:'LOC','val':'Hyderabad, IN'},
+    {dot:false,label:'STACK',val:'ESP32 · React · Python · Flask'},
+    {dot:true,label:'STATUS',val:'Open to Work',ok:true},
+    {dot:false,label:'MQTT',val:'Connected',ok:true},
+    {dot:true,label:'AI',val:'Ollama · LLM · Local Inference'},
+    {dot:false,label:'BUILD',val:'All Systems Nominal',ok:true},
+  ];
+  function mkItem(d){
+    var s=document.createElement('span');s.className='sysItem';
+    if(d.dot){var dot=document.createElement('span');dot.className='sysDot';s.appendChild(dot)}
+    var t=document.createTextNode(d.label+': ');s.appendChild(t);
+    var v=document.createElement('span');
+    if(d.ok)v.className='sysOk';
+    v.textContent=d.val;
+    if(d.id)v.id='ss_'+d.id;
+    s.appendChild(v);
+    return s;
+  }
+  [items,items].forEach(function(arr){arr.forEach(function(d){wrap.appendChild(mkItem(d))})});
+  setInterval(function(){
+    var sec=Math.floor((Date.now()-startMs)/1000);
+    var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+    var el=document.getElementById('ss_uptime');
+    if(el)el.textContent=(h?h+'h ':'')+m+'m '+s+'s';
+  },1000);
+})();
+
+/* ── GITHUB HEATMAP ── */
+(function(){
+  var map=document.getElementById('ghMap');if(!map)return;
+  var weeks=52,seed=42;
+  function rng(){seed=(seed*1664525+1013904223)&0xffffffff;return(seed>>>0)/0xffffffff}
+  function level(){var r=rng();return r<.55?0:r<.72?1:r<.84?2:r<.93?3:4}
+  for(var w=0;w<weeks;w++){
+    var col=document.createElement('div');col.className='ghWeek';
+    for(var d=0;d<7;d++){
+      var cell=document.createElement('div');cell.className='ghDay';
+      cell.setAttribute('data-level',String(level()));
+      col.appendChild(cell);
+    }
+    map.appendChild(col);
+  }
+})();
+
+/* ── COMMAND PALETTE ── */
+(function(){
+  var overlay=document.getElementById('cmdOverlay');
+  var input=document.getElementById('cmdInput');
+  var list=document.getElementById('cmdList');
+  if(!overlay)return;
+  var sel=0;
+  function open(){overlay.classList.add('open');setTimeout(function(){if(input)input.focus()},60)}
+  function close(){overlay.classList.remove('open');if(input)input.value='';filterItems('')}
+  function getItems(){return Array.from(list.querySelectorAll('.cmdItem'))}
+  function setSel(i){
+    var items=getItems().filter(function(el){return el.style.display!=='none'});
+    items.forEach(function(el){el.classList.remove('sel')});
+    sel=((i%items.length)+items.length)%items.length;
+    if(items[sel])items[sel].classList.add('sel');
+  }
+  function filterItems(q){
+    var items=list.querySelectorAll('.cmdItem');
+    var sections=list.querySelectorAll('.cmdSection');
+    q=q.toLowerCase().trim();
+    items.forEach(function(item){
+      var text=item.querySelector('span').textContent.toLowerCase();
+      item.style.display=(!q||text.includes(q))?'':'none';
+    });
+    sections.forEach(function(sec){sec.style.display=''});
+  }
+  function execItem(item){
+    var action=item.getAttribute('data-action');
+    close();
+    if(action.startsWith('panel:')){openPanel(action.slice(6))}
+    else if(action.startsWith('link:')){window.open(action.slice(5),'_blank','noopener')}
+    else if(action==='theme'){toggleTheme()}
+    else if(action==='shortcuts'){document.getElementById('kbdOverlay').classList.add('open')}
+  }
+  if(input){
+    input.addEventListener('input',function(){filterItems(input.value);setSel(0)});
+    input.addEventListener('keydown',function(e){
+      var items=getItems().filter(function(el){return el.style.display!=='none'});
+      if(e.key==='ArrowDown'){e.preventDefault();setSel(sel+1)}
+      else if(e.key==='ArrowUp'){e.preventDefault();setSel(sel-1)}
+      else if(e.key==='Enter'){if(items[sel])execItem(items[sel])}
+    });
+  }
+  list.querySelectorAll('.cmdItem').forEach(function(item){
+    item.addEventListener('click',function(){execItem(item)});
+  });
+  overlay.addEventListener('click',function(e){if(e.target===overlay)close()});
+  document.addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();overlay.classList.contains('open')?close():open()}
+    if(e.key==='Escape'&&overlay.classList.contains('open')){close()}
+  });
+  window._cmdOpen=open;window._cmdClose=close;
+})();
+
+/* ── KEYBOARD SHORTCUTS OVERLAY ── */
+(function(){
+  var overlay=document.getElementById('kbdOverlay');if(!overlay)return;
+  overlay.addEventListener('click',function(e){if(e.target===overlay)overlay.classList.remove('open')});
+  document.addEventListener('keydown',function(e){
+    var tag=document.activeElement?document.activeElement.tagName:'';
+    var inInput=tag==='INPUT'||tag==='TEXTAREA';
+    if(e.key==='Escape'&&overlay.classList.contains('open')){overlay.classList.remove('open');return}
+    if(inInput)return;
+    if(e.key==='?'){overlay.classList.toggle('open')}
+    if(e.key==='t'||e.key==='T'){toggleTheme()}
+    if(e.key==='1'){openPanel('about')}
+    if(e.key==='2'){openPanel('work')}
+    if(e.key==='3'){openPanel('experience')}
+    if(e.key==='4'){openPanel('contact')}
+  });
+})();
+
+/* ── ARCH DIAGRAM TOGGLES ── */
+function toggleArch(btn){
+  var diag=btn.nextElementSibling;
+  if(!diag)return;
+  var open=diag.classList.toggle('open');
+  btn.innerHTML=open?'<i class="fas fa-sitemap"></i> Architecture ▲':'<i class="fas fa-sitemap"></i> Architecture';
+}
+
+/* ── MINI TERMINAL ── */
+(function(){
+  var input=document.getElementById('mtInput');
+  var out=document.getElementById('mtOut');
+  if(!input||!out)return;
+  var CMDS={
+    help:function(){return['<span class="mtLine">Commands: <strong>help · projects · contact · github · resume · clear</strong></span>']},
+    projects:function(){return['<span class="mtLine ok">→ Therapy AI (2025) — Local LLM triage</span>','<span class="mtLine ok">→ Smart Home (2025) — ESP32 Firebase</span>','<span class="mtLine ok">→ Bionic Arm (2026) — Servo adaptive grip</span>','<span class="mtLine">Run <strong>openPanel(\'work\')</strong> in console for full list</span>']},
+    contact:function(){return['<span class="mtLine ok">→ rithvikreddy1408@gmail.com</span>','<span class="mtLine ok">→ github.com/rithvikreddy1408</span>','<span class="mtLine ok">→ linkedin.com/in/rithvik-reddy-737674307</span>']},
+    github:function(){window.open('https://github.com/rithvikreddy1408','_blank','noopener');return['<span class="mtLine ok">Opening GitHub...</span>']},
+    resume:function(){window.open('https://drive.google.com/file/d/your-resume-id/view','_blank','noopener');return['<span class="mtLine ok">Opening Resume...</span>']},
+    clear:function(){out.innerHTML='';return[]}
+  };
+  input.addEventListener('keydown',function(e){
+    if(e.key!=='Enter')return;
+    var cmd=input.value.trim().toLowerCase();input.value='';
+    if(!cmd)return;
+    var prompt=document.createElement('div');prompt.className='mtLine cmd';prompt.textContent='$ '+cmd;out.appendChild(prompt);
+    var fn=CMDS[cmd];
+    var lines=fn?fn():[['<span class="mtLine err">Unknown command. Type <strong>help</strong></span>']];
+    (Array.isArray(lines)?lines:[]).forEach(function(html){
+      var d=document.createElement('div');d.innerHTML=html;out.appendChild(d);
+    });
+    out.scrollTop=out.scrollHeight;
+  });
 })();
 </script>
 </body>
