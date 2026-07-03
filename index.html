@@ -1332,10 +1332,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&navOpen)cn(
     trail=[];imgIdx=0;lastX=-9999;lastY=-9999;zBase=10;
     if(lensCenter)lensCenter.classList.remove('hidden');
     moveHandler=onMove;lensWrap.addEventListener('mousemove',moveHandler,{passive:true});
-    fetch('./lens/photos/?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(html){
-      var doc=new DOMParser().parseFromString(html,'text/html');
-      var imgs=[].slice.call(doc.querySelectorAll('a[href]')).map(function(a){return a.getAttribute('href')}).filter(function(h){return /\.(jpe?g|png|webp|avif|gif)$/i.test(h)}).map(function(h){return{src:'./lens/photos/'+h.split('/').pop()}});
-      if(imgs.length)PHOTOS=imgs;
+    fetch('./lens/photos/photos.json').then(function(r){return r.json()}).then(function(files){
+      if(files&&files.length)PHOTOS=files.map(function(f){return{src:'./lens/photos/'+f}});
     }).catch(function(){});
   }
   function stopTrail(){

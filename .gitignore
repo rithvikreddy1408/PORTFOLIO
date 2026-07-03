@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+.vscode/
+.idea/
+
+# Claude Code agent configs
+.agents/
+
+# Dev workspace (React source, not needed for static portfolio)
+through-my-lens/
+react-components/
+
+# Planning docs
+plan.md
+
+# Node
+node_modules/
+dist/
+.env
